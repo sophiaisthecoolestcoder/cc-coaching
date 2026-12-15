@@ -349,6 +349,9 @@
       var dt = lastT ? Math.min(100, now - lastT) : 0;
       lastT = now;
       fp += (p - fp) * (1 - Math.exp(-dt / TAU));
+      /* Far below the cover (a jump to the end, a link from another
+         page) there is nothing to watch: the titles are simply in place. */
+      if (y > span + window.innerHeight) fp = p;
       if (Math.abs(p - fp) < 0.0005) fp = p;
       else request();
       if (fp === p) lastT = 0;

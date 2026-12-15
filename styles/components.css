@@ -510,7 +510,8 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   text-transform: uppercase;
   letter-spacing: var(--tr-micro);
   color: var(--on-brand);
-  margin-bottom: var(--sp-4);
+  display: block;
+  margin-bottom: var(--sp-5);
 }
 
 .site-footer__list {

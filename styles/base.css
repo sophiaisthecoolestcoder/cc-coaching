@@ -192,6 +192,13 @@ hr {
 /* Focus rings are never removed. If this rule is ever deleted,
    the framework has been violated. */
 
+/* The one exception, and not a control: after an in-page jump main.js
+   moves focus to the section itself (tabindex="-1"), so keyboard and
+   screen-reader users continue from there. Safari draws the ring around
+   the whole band, and its lower edge shows as a dark line between two
+   sections. Every link and button keeps its ring. */
+section[tabindex="-1"]:focus { outline: none; }
+
 .skip-link {
   position: absolute;
   top: var(--sp-3);

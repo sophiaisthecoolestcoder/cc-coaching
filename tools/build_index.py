@@ -176,6 +176,9 @@ assert len(VALUES_EN) == len(VALUES), "one English name per value"
 HERO_H1 = "Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung."
 HERO_LEAD = ("Der berufliche Aspekt steht oft im Vordergrund, das Private darf dabei "
              "nicht außen vor bleiben.")
+# Her heading REF[0] is "Referenzen Grundtonbestimmung"; the page shows
+# only "Referenzen" (her nav label): instruction of 2026-12-15.
+assert REF[0] == "Referenzen Grundtonbestimmung", "Referenz heading changed"
 # The second reference is Referenz.docx[9] and [10], chosen by her.
 assert REF[9].startswith("Ich glaube, am meisten hängen geblieben"), "Pia reference moved"
 assert REF[10].startswith("Unsere Session kam in einer sehr besonderen Phase"), "Pia reference moved"
@@ -445,7 +448,7 @@ def build(lang):
   <section class="section section--alt" id="referenzen">
     <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
-        <h2>{h2(REF[0], "nav_ref")}</h2>
+        <h2>{h2(CHROME_DE["nav_ref"], "nav_ref")}</h2>
       </div>
       <div class="testimonials" style="max-width: var(--w-prose);">
         <blockquote class="quote"{q} data-reveal>
