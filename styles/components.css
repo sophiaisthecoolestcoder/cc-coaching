@@ -492,23 +492,6 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   padding-block: var(--sp-7) var(--sp-5);
 }
 
-/* The way in: the last section's lower edge is clean at rest, softens
-   into the footer's colour only while the footer comes up, and is clean
-   again once the footer is fully in view - a passing transition, not a
-   permanent fade. --fs (set by main.js on the section it marks
-   .is-footer-lead) carries the softness. */
-.js .is-footer-lead::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: var(--footer-fade);
-  color: var(--ground-brand);
-  background: var(--fade-eased);
-  opacity: var(--fs, 0);
-  pointer-events: none;
-}
-
 .site-footer a {
   color: var(--on-brand);
   border-bottom-color: var(--rule-on-brand);

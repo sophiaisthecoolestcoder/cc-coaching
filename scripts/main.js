@@ -396,34 +396,6 @@
   }
 
 
-  /* ---- Last section -> footer -----------------------------
-     While the footer scrolls up into view (fp from 0 to 1), the lower edge
-     of the section above it softens into the footer's colour and firms up
-     again: the softness (--fs) rises and falls with fp, smoothly, and is 0
-     at rest at either end, so both bands keep their clean edge. */
-
-  var footer = document.querySelector('.site-footer');
-  var lastMain = footer && footer.previousElementSibling;
-  var lead = lastMain && lastMain.tagName === 'MAIN' ? lastMain.lastElementChild : null;
-
-  if (lead && lead.classList.contains('section') && 'requestAnimationFrame' in window) {
-    var footTicking = false;
-    var footUpdate = function () {
-      footTicking = false;
-      var top = footer.getBoundingClientRect().top;
-      var fp = Math.max(0, Math.min(1, (window.innerHeight - top) / footer.offsetHeight));
-      var fs = Math.sin(Math.PI * fp);
-      lead.style.setProperty('--fs', (fs * fs).toFixed(3));
-    };
-    lead.classList.add('is-footer-lead');
-    footUpdate();
-    window.addEventListener('scroll', function () {
-      if (!footTicking) { footTicking = true; requestAnimationFrame(footUpdate); }
-    }, { passive: true });
-    window.addEventListener('resize', footUpdate);
-  }
-
-
   /* ---- Active nav link -------------------------------- */
 
   var sections = document.querySelectorAll('section[id]');
