@@ -484,12 +484,27 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 
 /* ---- Footer ----
    Its own layout, in the cover's colours: the same field, the same text
-   colour and hairlines. */
+   colour and hairlines. Kept compact: a band, not a second cover. */
 
 .site-footer {
   background: var(--ground-brand);
   color: var(--on-brand);
-  padding-block: var(--sp-9) var(--sp-6);
+  padding-block: var(--sp-6) var(--sp-5);
+}
+
+/* The way in mirrors the way out of the cover: the last section's lower
+   edge is hard at rest and, as the footer comes up (--fp, set by main.js
+   on the section it marks .is-footer-lead), melts into the footer's
+   colour. At 0 both stops sit at 100%: a hard edge. */
+.js .is-footer-lead {
+  background: linear-gradient(to bottom,
+              var(--bg) calc(100% - var(--cover-fade) * var(--fp, 0)),
+              var(--ground-brand));
+}
+.js .section--alt.is-footer-lead {
+  background: linear-gradient(to bottom,
+              var(--bg-alt) calc(100% - var(--cover-fade) * var(--fp, 0)),
+              var(--ground-brand));
 }
 
 .site-footer a {
@@ -522,9 +537,9 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 }
 
 .site-footer__bottom {
-  margin-top: var(--sp-8);
-  padding-top: var(--sp-5);
-  border-top: 1px solid var(--rule-on-brand);
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--rule-on-brand-soft);
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-4) var(--sp-5);

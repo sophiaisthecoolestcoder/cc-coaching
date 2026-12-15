@@ -103,7 +103,10 @@ The layout follows header option A of `design-optionen.html`:
   fade into the first band as the page scrolls (`--cover-fade` x `--hp`).
 - **Anchors**: `scroll-padding-top` is exactly `--header-h`, so a section
   always starts at the bar's lower edge - no strip of the band before it.
-- **Footer**: its own layout in the cover's colours (field, text, hairlines).
+- **Footer**: its own compact layout in the cover's colours (field, text,
+  hairlines; the closing rule in `--rule-on-brand-soft`). The way in mirrors
+  the cover: the last section's lower edge is hard at rest and melts into
+  the footer's colour as the footer scrolls up (`--fp`, `--cover-fade`).
 - **Sections** (`.section__grid`, layout.css): the cover's two equal columns.
   The heading is a ruled uppercase row in the left column and stays in view;
   the text runs in the right column. The portrait sits under "Wer". Below
