@@ -51,6 +51,11 @@ TIMELINE = [
      "Einzelcoaching und Beratung. Kuratorin der Spreew\u00e4lder Kulturstiftung"),
 ]
 
+# Which of her Wer.docx paragraphs unfold under which timeline entry
+# (instruction of 2026-12-15). Indices into WER; every paragraph after the
+# heading appears exactly once, whole and in her order.
+TIMELINE_FULL = [[1], [], [2, 3], [4, 5, 6, 7]]
+
 # No full stop at the end of timeline and qualification lines, and
 # "SaMa Sonologin" with a space plus the tonkraft.net link: her instructions
 # of 2026-12-14; the intraactplus.de and spreewaelder-kulturstiftung.de
@@ -362,12 +367,28 @@ def build(lang):
   </section>
 """
 
+    _used = [i for full in TIMELINE_FULL for i in full]
+    assert len(TIMELINE_FULL) == len(TIMELINE)
+    assert _used == list(range(1, len(WER))), "each Wer paragraph once, in order"
+
+    def timeline_full(idx):
+        if not idx:
+            return ""
+        body = "\n".join("    " + line for line in
+                         (paras([WER[i] for i in idx]) if not en else "\n".join(
+                             f"        <p>{her(WER[i], f'Wer.docx ¶{i}')}</p>" for i in idx)).split("\n"))
+        return (f'\n          <details class="timeline__more">\n'
+                f'            <summary>{esc(U["btn_mehr"])}</summary>\n'
+                f'            <div class="timeline__full prose">\n{body}\n'
+                f'            </div>\n'
+                f'          </details>')
+
     timeline_items = "\n".join(
         f'        <li class="timeline__item">\n'
         f'          <span class="timeline__year">{her(y, "timeline year") if en else esc(y)}</span>\n'
-        f'          <p>{her(t, "timeline entry")}</p>\n'
+        f'          <p>{her(t, "timeline entry")}</p>{timeline_full(full)}\n'
         f'        </li>'
-        for y, t in TIMELINE
+        for (y, t), full in zip(TIMELINE, TIMELINE_FULL)
     )
     wer = f"""
   <section class="section" id="wer">
@@ -375,10 +396,7 @@ def build(lang):
       <div class="section-head" data-reveal>
         <h2>{h2(WER[0], "nav_wer")}</h2>{portrait}
       </div>
-      <div class="prose" data-reveal>
-{her_paras(WER[1:], "Wer.docx")}
-      </div>
-      <ol class="timeline" style="margin-top: var(--sp-8);" data-reveal>
+      <ol class="timeline" data-reveal>
 {timeline_items}
       </ol>
     </div>

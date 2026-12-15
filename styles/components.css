@@ -424,6 +424,59 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   margin-bottom: var(--sp-2);
 }
 
+.timeline { max-width: var(--w-prose); }
+
+/* Her full Wer.docx text unfolds under each entry. */
+.timeline__more { margin-top: var(--sp-3); }
+
+.timeline__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--ff-micro);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-micro);
+  color: var(--label);
+  padding-block: var(--sp-2);
+}
+.timeline__more > summary::-webkit-details-marker { display: none; }
+
+.timeline__more > summary::after {
+  content: '';
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--dur-micro) var(--ease);
+}
+.timeline__more[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+
+.timeline__more > summary:hover { color: var(--text); }
+
+.timeline__full { padding-top: var(--sp-3); }
+
+/* Smooth unfold where the browser can animate to auto height. */
+@supports selector(::details-content) {
+  .timeline__more { interpolate-size: allow-keywords; }
+  .timeline__more::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size var(--dur-slow) var(--ease),
+                opacity var(--dur-slow) var(--ease),
+                content-visibility var(--dur-slow) allow-discrete;
+  }
+  .timeline__more[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline__more::details-content,
+  .timeline__more > summary::after { transition: none; }
+}
+
 
 /* ---- Numbered steps ---- */
 

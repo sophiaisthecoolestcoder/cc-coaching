@@ -103,6 +103,10 @@ The layout follows header option A of `design-optionen.html`:
   fade into the first band as the page scrolls (`--cover-fade` x `--hp`).
 - **Anchors**: `scroll-padding-top` is exactly `--header-h`, so a section
   always starts at the bar's lower edge - no strip of the band before it.
+- **Timeline (Wer)**: her Wer.docx paragraphs fold out under the entries
+  (`TIMELINE_FULL` in `build_index.py`), a native `<details>` labelled
+  "Mehr erfahren"; the unfold animates where `::details-content` is
+  supported and is instant otherwise and under reduced motion.
 - **Footer**: its own compact layout in the cover's colours (field, text,
   hairlines; the closing rule in `--rule-on-brand-soft`), a distinct band
   with a clean edge.
