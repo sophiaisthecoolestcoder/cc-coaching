@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-palette="erde">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christine Clausing - Coaching &amp; Consulting</title>
+<title>CC</title>
 <meta name="description" content="PLATZHALTER - Meta-Beschreibung muss von Christine Clausing formuliert werden.">
 <meta name="robots" content="noindex">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="alternate" hreflang="de" href="https://cc-coaching.net/">
+<link rel="alternate" hreflang="en" href="https://cc-coaching.net/en/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon-256.png" sizes="256x256" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -23,13 +26,36 @@
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-<header class="site-header" data-header>
+
+
+<div class="cover" id="top">
+  <div class="container container--wide cover__inner">
+    <p class="cover__row">Christine Clausing</p>
+    <div class="cover__row cover__row--split">
+      <span>Coaching &amp; Consulting</span>
+      <ul class="lang-switch cover__lang" aria-label="Sprache">
+        <li><span class="lang-switch__item is-current" aria-current="page" title="Deutsch">DE</span></li>
+        <li><a class="lang-switch__item" href="en/" hreflang="en" lang="en" title="English" aria-label="English">EN</a></li>
+      </ul>
+    </div>
+    <h1 class="cover__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</h1>
+    <svg class="cover__mark" viewBox="0 0 3824 1862" aria-hidden="true" focusable="false"><use href="assets/img/cc-icon.svg#cc-icon"/></svg>
+    <nav class="cover__nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#was">Was</a></li>
+        <li><a href="#wer">Wer</a></li>
+        <li><a href="#wie">Wie</a></li>
+        <li><a href="#werte">Werte</a></li>
+        <li><a href="#referenzen">Referenzen</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<header class="site-header site-header--cover" data-header>
   <div class="container container--wide site-header__inner">
     <a class="logo" href="#top" aria-label="CC Coaching &amp; Consulting">
-      <picture>
-        <source srcset="assets/img/logo.webp" type="image/webp">
-        <img src="assets/img/logo.png" alt="CC Coaching &amp; Consulting" width="677" height="112">
-      </picture>
+      <svg class="logo__mark" viewBox="0 0 11223 1863" width="675" height="112" aria-hidden="true" focusable="false"><use href="assets/img/logo.svg#logo"/></svg>
     </a>
     <button class="nav__toggle" type="button" data-nav-open aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -46,38 +72,17 @@
         <li><a class="nav__link" data-nav-link href="#referenzen">Referenzen</a></li>
       </ul>
     </nav>
+    <ul class="lang-switch" aria-label="Sprache">
+      <li><span class="lang-switch__item is-current" aria-current="page" title="Deutsch">DE</span></li>
+      <li><a class="lang-switch__item" href="en/" hreflang="en" lang="en" title="English" aria-label="English">EN</a></li>
+    </ul>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="split hero__split">
-        <div>
-          <span class="eyebrow">Christine Clausing · Einzelcoaching</span>
-          <h1 class="hero__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</h1>
-          <hr class="rule">
-          <p class="lead">Der berufliche Aspekt steht oft im Vordergrund, das Private darf dabei nicht außen vor bleiben.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#was">Mehr erfahren</a>
-          </div>
-        </div>
-        <figure class="portrait">
-          <picture>
-            <source type="image/webp" sizes="(min-width: 56rem) 42vw, 100vw"
-                    srcset="assets/img/christine-600.webp 600w, assets/img/christine-1200.webp 1200w">
-            <img src="assets/img/christine-1200.jpg" sizes="(min-width: 56rem) 42vw, 100vw"
-                 srcset="assets/img/christine-600.jpg 600w, assets/img/christine-1200.jpg 1200w"
-                 alt="Christine Clausing" width="1200" height="1600">
-          </picture>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--alt" id="was">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Was</h2>
       </div>
@@ -90,9 +95,18 @@
   </section>
 
   <section class="section" id="wer">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Wer</h2>
+        <figure class="portrait">
+          <picture>
+            <source type="image/webp" sizes="(min-width: 56rem) 26rem, 100vw"
+                    srcset="assets/img/christine-600.webp 600w, assets/img/christine-1200.webp 1200w">
+            <img src="assets/img/christine-1200.jpg" sizes="(min-width: 56rem) 26rem, 100vw"
+                 srcset="assets/img/christine-600.jpg 600w, assets/img/christine-1200.jpg 1200w"
+                 alt="Christine Clausing" width="1200" height="1600" loading="lazy">
+          </picture>
+        </figure>
       </div>
       <div class="prose" data-reveal>
         <p>Als „Münchner Kindl“ bin 1964 geboren und habe München erst 1991 nach meinem Betriebswirtschaftsstudium als Diplom-Kauffrau verlassen. Inzwischen ereignete sich die politische Wende in Deutschland, weshalb ich zunächst als Referentin und später als stellvertretende Abteilungsleiterin im Direktorat Abwicklung der Treuhandanstalt in Berlin tätig wurde. Dort erlebte ich das erste Mal, wie es Menschen geht, die ihre Arbeit verlieren und sich und ihr Leben neu ordnen müssen. Ich erlebte auch, was es heißt, Chancen des „Aufbau Ost“ zu nutzen, um etwas Neues zu wagen und sich selbst damit zu entwickeln.</p>
@@ -103,59 +117,70 @@
         <p>Neben den Grundlagen meines Studiums und den Berufsjahren, vor, neben und nach meinem Studium habe ich nie aufgehört, dazuzulernen. So bin ich inzwischen auch Kuratorin der Spreewälder Kulturstiftung, ausgebildeter Business-Coach, SaMaSonologin und arbeite mit dem Wissen und Techniken nach dem Intraact-Konzept, einem verhaltenstherapeutischen Ansatz mit dem Fokus auf Bindung und Beziehung.</p>
         <p>Wenn Sie mich fragen, was mich ausmacht, antworte ich: es ist das Einfühlungsvermögen, die Fähigkeit zur Gesamtsicht, strategisches Vermögen und die echte Freude an Ihrer Entwicklung. Es geht mir um den Menschen. Immer.</p>
       </div>
-      <ol class="timeline" style="margin-top: var(--sp-8); max-width: var(--w-prose);" data-reveal>
+      <ol class="timeline" style="margin-top: var(--sp-8);" data-reveal>
         <li class="timeline__item">
           <span class="timeline__year">1964 · München</span>
-          <p>Geboren als „Münchner Kindl“. Studium der Betriebswirtschaft, Diplom-Kauffrau.</p>
+          <p>Geboren als „Münchner Kindl“. Studium der Betriebswirtschaft, Diplom-Kauffrau</p>
         </li>
         <li class="timeline__item">
           <span class="timeline__year">1991 · Berlin</span>
-          <p>Referentin, später stellvertretende Abteilungsleiterin im Direktorat Abwicklung der Treuhandanstalt.</p>
+          <p>Referentin, später stellvertretende Abteilungsleiterin im Direktorat Abwicklung der Treuhandanstalt</p>
         </li>
         <li class="timeline__item">
           <span class="timeline__year">1993 · Spreewald</span>
-          <p>Aufbau des Hotels „Zur Bleiche“ - heute unter den 100 besten Hotels Europas.</p>
+          <p>Aufbau des Hotels „Zur Bleiche“ - heute unter den 100 besten Hotels Europas</p>
         </li>
         <li class="timeline__item">
           <span class="timeline__year">Heute</span>
-          <p>Einzelcoaching und Beratung. Kuratorin der Spreewälder Kulturstiftung.</p>
+          <p>Einzelcoaching und Beratung. Kuratorin der Spreewälder Kulturstiftung</p>
         </li>
       </ol>
     </div>
   </section>
 
   <section class="section section--alt" id="qualifikationen">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Ausbildung</h2>
       </div>
       <ul class="quals" style="max-width: var(--w-prose);" data-reveal>
         <li class="qual">
-          <h3 class="qual__name">Diplom-Kauffrau</h3>
-          <p class="qual__note">Studium der Betriebswirtschaftslehre, München.</p>
+          <div class="qual__head">
+            <h3 class="qual__name">Diplom-Kauffrau</h3>
+          </div>
+          <p class="qual__note">Studium der Betriebswirtschaftslehre, München</p>
         </li>
         <li class="qual">
-          <h3 class="qual__name">Ausgebildeter Business-Coach</h3>
-          <p class="qual__note">Coaching-Ausbildung mit Schwerpunkt auf beruflicher Entwicklung.</p>
+          <div class="qual__head">
+            <h3 class="qual__name">Ausgebildeter Business-Coach</h3>
+          </div>
+          <p class="qual__note">Coaching-Ausbildung mit Schwerpunkt auf beruflicher Entwicklung</p>
         </li>
         <li class="qual">
-          <h3 class="qual__name">SaMaSonologin</h3>
-          <p class="qual__note">Grundtonbestimmung nach dem Nadabrahma-System von Vemu Mukunda. Mitglied im Institut für Tonkraft.</p>
+          <div class="qual__head">
+            <h3 class="qual__name">SaMa Sonologin</h3>
+            <a class="qual__link" href="https://tonkraft.net" rel="noopener">tonkraft.net</a>
+          </div>
+          <p class="qual__note">Grundtonbestimmung nach dem Nadabrahma-System von Vemu Mukunda. Mitglied im Institut für Tonkraft</p>
         </li>
         <li class="qual">
-          <h3 class="qual__name">Intraact-Konzept</h3>
-          <p class="qual__note">Verhaltenstherapeutischer Ansatz mit dem Fokus auf Bindung und Beziehung.</p>
+          <div class="qual__head">
+            <h3 class="qual__name">Intraact-Konzept</h3>
+          </div>
+          <p class="qual__note">Verhaltenstherapeutischer Ansatz mit dem Fokus auf Bindung und Beziehung</p>
         </li>
         <li class="qual">
-          <h3 class="qual__name">Kuratorin der Spreewälder Kulturstiftung</h3>
-          <p class="qual__note">Ehrenamtliches Engagement für Kultur und Region.</p>
+          <div class="qual__head">
+            <h3 class="qual__name">Kuratorin der Spreewälder Kulturstiftung</h3>
+          </div>
+          <p class="qual__note">Ehrenamtliches Engagement für Kultur und Region</p>
         </li>
       </ul>
     </div>
   </section>
 
   <section class="section" id="wie">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Wie</h2>
       </div>
@@ -167,7 +192,7 @@
   </section>
 
   <section class="section section--alt" id="ablauf">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Grundtonbestimmung</h2>
       </div>
@@ -179,7 +204,7 @@
   </section>
 
   <section class="section" id="werte">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Werte</h2>
       </div>
@@ -201,7 +226,7 @@
   </section>
 
   <section class="section section--alt" id="referenzen">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Referenzen Grundtonbestimmung</h2>
       </div>
@@ -222,14 +247,14 @@
         <blockquote class="quote" data-reveal>
           <p class="quote__text">Während des Coachings habe ich gelernt, meine inneren Stimmen zu benennen und ihren Einfluss auf meine Lebensentscheidungen zu erfassen. Nicht alle Stimmen sind dabei Fürsprecher meiner selbst. Um das auszudifferenzieren, braucht es manchmal Hilfe, die ich im Coaching gefunden habe.</p>
           <p class="quote__text"> Kurz vor meinem Bachelorabschluss standen verschiedene Möglichkeiten im Raum, wie sich mein weiterer Lebensweg gestalten könnte. Es war eine wunderschöne Erfahrung, bei diesen teilweise verunsichernden Lebensfragen nicht allein zu sein.  Christine Clausing hat mir das Gefühl gegeben, gehört und verstanden zu werden. In verunsichernden Momenten hat sie mich gestützt, sodass ich mit viel Energie große Schritte Richtung Veränderung gehen konnte.</p>
-          <cite class="testimonial__meta"><span>Paula, 25 Jahre, Kunststudentin</span></cite>
+          <cite class="testimonial__meta"><span>Paula, 25 Jahre, Kunststudentin, UdK Universität der Künste, Berlin</span></cite>
         </blockquote>
       </div>
     </div>
   </section>
 
   <section class="section" id="kontakt">
-    <div class="container">
+    <div class="container container--wide section__grid">
       <div class="section-head" data-reveal>
         <h2>Schreiben Sie mir</h2>
       </div>

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /styleguide.html
+Disallow: /design-optionen.html
 
 Sitemap: https://cc-coaching.net/sitemap.xml

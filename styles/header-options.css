@@ -1,0 +1,307 @@
+/* ============================================================
+   HEADER OPTIONS - three candidate first screens
+   Loaded only by design-optionen.html. Consumes tokens only.
+
+   Whichever option is chosen moves into sections.css and the generator;
+   the other two are deleted with this file.
+
+   hx-editorial  after the header reference (05-header-referenz.jpeg):
+                 bracketed column labels, the vector logo full width
+                 below them.
+   hx-draft      after the draft board (03-entwurf-moodboard-espresso):
+                 quiet bar, wide-tracked caps statement, accent dot,
+                 numbered index on hairlines.
+   hx-card       after the red business card and logo field
+                 (01, 02, 04): a full brand field with white hairline rows.
+   ============================================================ */
+
+/* ---- Shared ---- */
+
+.hx {
+  position: relative;
+  overflow: hidden;
+  min-height: var(--hero-min-h);
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6) var(--gutter);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The CC icon as a mask, so it takes the current colour of any palette. */
+.hx-icon {
+  display: inline-block;
+  width: var(--icon-w);
+  aspect-ratio: 3824 / 1862;   /* assets/img/cc-icon.svg, cropped to the ink */
+  background: currentColor;
+  -webkit-mask: url("../assets/img/cc-icon.svg") center / contain no-repeat;
+          mask: url("../assets/img/cc-icon.svg") center / contain no-repeat;
+  color: var(--text-strong);
+}
+
+.hx-micro {
+  font-family: var(--ff-micro);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-micro);
+}
+
+.hx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hx-list li + li { margin-top: 0; }
+
+.hx a { border-bottom: 1px solid transparent; }
+
+
+/* ---- C. Editorial (third on the options page) ---- */
+
+.hx-editorial__top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.hx-editorial__claim {
+  grid-column: 1 / span 5;
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-h3);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-normal);
+  color: var(--text-strong);
+}
+
+.hx-editorial__nav {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.hx-editorial__nav a {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+.hx-editorial__nav a:hover { color: var(--accent); }
+
+.hx-editorial__nav a::before { content: '['; }
+.hx-editorial__nav a::after  { content: ']'; }
+.hx-editorial__nav a:hover   { border-bottom-color: currentColor; }
+
+.hx-editorial__stage {
+  margin-top: auto;
+  padding-top: var(--sp-9);
+}
+
+/* The vector logo itself, full width - no type imitation, no overlay.
+   Always the strong Vital Green, whatever the palette. */
+.hx-editorial__logo {
+  width: 100%;
+  height: auto;
+  color: var(--logo-strong);
+}
+
+@media (max-width: 47.999rem) {
+  .hx-editorial__claim { grid-column: 1 / -1; }
+  .hx-editorial__nav { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+
+/* ---- B. Entwurf ---- */
+
+.hx-draft__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+.hx-draft__bar .hx-icon { width: var(--icon-w); color: var(--text-strong); }
+
+.hx-draft__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+.hx-draft__nav a { color: var(--text-strong); }
+.hx-draft__nav a:hover,
+.hx-draft__nav a[aria-current] { color: var(--accent); }
+
+.hx-draft__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-5);
+  align-items: center;
+  padding-block: var(--sp-9);
+}
+
+/* Centred, but on columns 6-11: the statement sits right of the page
+   centre, leaving the left side open. */
+.hx-draft__statement {
+  grid-column: 6 / span 6;
+  text-align: center;
+  margin: 0;
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-statement);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-statement);
+  text-transform: uppercase;
+  color: var(--text-strong);
+  max-width: none;
+}
+
+/* The green dot of the draft. Decorative, so it may use --accent-soft. */
+.hx-draft__statement::after {
+  content: '';
+  display: inline-block;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  margin-left: var(--dot-gap);
+  border-radius: var(--radius-round);
+  background: var(--spark);
+  vertical-align: middle;
+}
+
+.hx-draft__index {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.hx-draft__index ol {
+  grid-column: 1 / span 5;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--sp-6) 0 0;
+  border-right: 1px solid var(--accent-soft);
+  counter-reset: hx;
+}
+
+.hx-draft__index li {
+  margin: 0;
+  border-bottom: 1px solid var(--accent-soft);
+  counter-increment: hx;
+}
+
+.hx-draft__index a {
+  display: flex;
+  gap: var(--sp-5);
+  padding-block: var(--sp-2);
+  font-family: var(--ff-body);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-light);
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+.hx-draft__index a::before {
+  content: counter(hx, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.hx-draft__index a:hover { color: var(--accent); }
+
+@media (max-width: 47.999rem) {
+  .hx-draft__statement,
+  .hx-draft__index ol { grid-column: 1 / -1; }
+  .hx-draft__statement { text-align: start; }
+}
+
+
+/* ---- A. Signalfläche (first on the options page) ---- */
+
+.hx-card {
+  background: var(--ground-brand);
+  color: var(--on-brand);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--sp-8);
+}
+
+.hx-card a { color: var(--on-brand); }
+.hx-card a:hover { border-bottom-color: var(--on-brand); }
+.hx-card :focus-visible { outline-color: var(--on-brand); }
+
+.hx-card__row {
+  margin: 0;
+  padding-block: var(--sp-2);
+  border-top: 1px solid var(--rule-on-brand);
+  border-bottom: 1px solid var(--rule-on-brand);
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+}
+
+.hx-card__claim {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  padding-block: var(--sp-9);
+  max-width: var(--w-display);
+  font-family: var(--ff-display);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--tr-display);
+  color: var(--on-brand);
+}
+
+.hx-card__foot {
+  grid-column: 1;
+  align-self: end;
+}
+
+.hx-card__foot .hx-icon { width: var(--icon-w-lg); color: var(--on-brand); }
+
+.hx-card__nav {
+  grid-column: 2;
+  align-self: end;
+}
+
+.hx-card__nav li {
+  border-bottom: 1px solid var(--rule-on-brand);
+}
+
+.hx-card__nav li:first-child { border-top: 1px solid var(--rule-on-brand); }
+
+.hx-card__nav a {
+  display: block;
+  padding-block: var(--sp-2);
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+}
+
+@media (max-width: 47.999rem) {
+  .hx-card { grid-template-columns: 1fr; row-gap: var(--sp-4); }
+  .hx-card__foot, .hx-card__nav { grid-column: 1; }
+  .hx-card__foot { order: 9; }
+}
+
+
+/* ---- Language switch inside the options ---- */
+
+.hx-lang { display: flex; gap: var(--sp-2); }
+.hx-lang [aria-current] { color: var(--text-strong); }
+.hx-card .hx-lang [aria-current] { color: var(--on-brand); text-decoration: underline; }

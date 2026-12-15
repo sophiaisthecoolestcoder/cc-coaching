@@ -2,8 +2,8 @@
    MAIN - CC Coaching & Consulting
 
    Vanilla, no dependencies, no third-party requests.
-   Four jobs: sticky header state, mobile navigation,
-   scroll reveal, and the active nav link.
+   Jobs: mobile navigation, scroll reveal,
+   eased anchor and wheel scrolling, and the active nav link.
    ============================================================ */
 
 (function () {
@@ -11,18 +11,21 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- Sticky header ---------------------------------- */
 
-  var header = document.querySelector('[data-header]');
+  /* ---- Palette preview -------------------------------- *
+     ?palette=erde | rot | gruen | duo shows the page in one of the
+     palette options from tokens.css. Review aid while the colour scheme is
+     being chosen; without the parameter nothing changes. */
 
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  var PALETTES = ['erde', 'rot', 'gruen', 'duo'];
+  var wanted = new URLSearchParams(window.location.search).get('palette');
+  if (wanted && PALETTES.indexOf(wanted) !== -1) {
+    document.documentElement.setAttribute('data-palette', wanted);
+    // Keep the choice when following the DE/EN switch.
+    document.querySelectorAll('.lang-switch a').forEach(function (a) {
+      a.href = a.getAttribute('href') + '?palette=' + wanted;
+    });
   }
-
 
   /* ---- Mobile navigation ------------------------------ */
 
@@ -116,8 +119,10 @@
     };
   }
 
-  /* Same control points as --ease in tokens.css. */
-  var easeScroll = cubicBezier(0.22, 1, 0.36, 1);
+  /* Ease in and out: the page gathers speed gently, travels, and settles
+     softly on the section - no jolt at the start of a long journey from
+     the cover. (--ease, used elsewhere, starts at full speed.) */
+  var easeScroll = cubicBezier(0.65, 0, 0.35, 1);
   var root = document.documentElement;
 
   function targetOffset(el) {
@@ -125,7 +130,9 @@
        keeps this in step with --header-h instead of duplicating the value. */
     var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
     var max = document.body.scrollHeight - window.innerHeight;
-    var y = el.getBoundingClientRect().top + window.scrollY - pad;
+    /* Rounded up: a fractional offset can leave a hairline of the band
+       above showing under the header. */
+    var y = Math.ceil(el.getBoundingClientRect().top + window.scrollY - pad);
     return Math.max(0, Math.min(y, max));
   }
 
@@ -140,8 +147,9 @@
       return;
     }
 
-    /* Longer journeys take a little longer, but never enough to feel slow. */
-    var dur = Math.min(1100, Math.max(420, Math.abs(dist) * 0.45));
+    /* Longer journeys take longer, so the speed stays calm: about 0.6 s
+       for a screen, never more than 1.8 s for the whole page. */
+    var dur = Math.min(1800, Math.max(600, 500 + Math.sqrt(Math.abs(dist)) * 18));
     var t0 = performance.now();
     var finished = false;
 
@@ -196,6 +204,123 @@
     });
   }
 
+  /* Arriving from another page (Impressum -> index.html#was) the browser
+     jumps before fonts and images have settled, and can land a little off.
+     Once everything has loaded, align the section with the header again. */
+  if (window.location.hash.length > 1) {
+    window.addEventListener('load', function () {
+      var el = document.getElementById(window.location.hash.slice(1));
+      if (el) window.scrollTo(0, targetOffset(el));
+    });
+  }
+
+
+  /* ---- Cover -> bar ----------------------------------------
+     The bar is fixed on top of the cover in the cover's own colour
+     (components.css). p runs from 0 at the top of the page to 1 when the
+     cover has scrolled away under the bar; it is written to --hp, which
+     fades in logo, DE/EN, menu button and the bar's rule.
+
+     On wide screens each cover index entry also flies into its place in
+     the bar's nav, one after another, scaling down to the bar's size, and
+     crossfades with the real nav link as it lands. Everything is tied to
+     the scroll position, so scrolling back up takes it all back into the
+     cover. Reduced motion: no flight, only the fades. */
+
+  var bar = document.querySelector('.site-header--cover');
+  var cover = document.querySelector('.cover');
+
+  if (bar && cover && 'requestAnimationFrame' in window) {
+    var STAGGER = 0.06;   /* delay between entries, as a share of p */
+    var LAND = 0.15;      /* last share of each flight: the crossfade */
+    var coverLinks = Array.prototype.slice.call(cover.querySelectorAll('.cover__nav a'));
+    var barLinks = coverLinks.map(function (a) {
+      return bar.querySelector('.nav__list a[href="' + a.getAttribute('href') + '"]');
+    });
+    var wide = window.matchMedia('(min-width: 60rem)');
+    var span = 1, flights = [], flight = false, ticking = false;
+
+    var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+
+    var textRect = function (el) {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      return r.getBoundingClientRect();
+    };
+
+    var resetLinks = function () {
+      coverLinks.concat(barLinks).forEach(function (a) {
+        if (!a) return;
+        a.style.transform = a.style.transformOrigin = '';
+        a.style.opacity = a.style.visibility = '';
+      });
+    };
+
+    var measure = function () {
+      resetLinks();
+      span = Math.max(1, cover.offsetHeight - bar.offsetHeight);
+      flight = !reduceMotion && wide.matches && coverLinks.length > 0 &&
+               barLinks.every(Boolean);
+      cover.classList.toggle('has-flight', flight);
+      bar.classList.toggle('has-flight', flight);
+      flights = [];
+      if (!flight) return;
+      var y = window.scrollY;
+      coverLinks.forEach(function (a, i) {
+        var from = textRect(a), box = a.getBoundingClientRect(), to = textRect(barLinks[i]);
+        a.style.transformOrigin = (from.left - box.left) + 'px ' + (from.top - box.top) + 'px';
+        flights.push({
+          x0: from.left, y0: from.top + y,      /* document position: it scrolls */
+          x1: to.left, y1: to.top,              /* viewport position: the bar is fixed */
+          s: to.height / from.height
+        });
+      });
+    };
+
+    var update = function () {
+      ticking = false;
+      var y = window.scrollY;
+      var p = clamp01(y / span);
+      bar.style.setProperty('--hp', p.toFixed(3));
+      bar.classList.toggle('is-shown', p > 0.02);
+      if (!flight) return;
+      cover.classList.toggle('is-flying', p > 0);
+
+      var n = flights.length;
+      var win = 1 - (n - 1) * STAGGER;
+      flights.forEach(function (f, i) {
+        var a = coverLinks[i], b = barLinks[i];
+        var lp = clamp01((p - i * STAGGER) / win);
+        var e = easeScroll(lp);
+        var dx = (f.x1 - f.x0) * e;
+        var dy = (f.y1 - (f.y0 - y)) * e;
+        var sc = 1 + (f.s - 1) * e;
+        var q = clamp01((lp - (1 - LAND)) / LAND);
+        a.style.transform = lp > 0
+          ? 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'
+          : '';
+        a.style.opacity = String(1 - q);
+        a.style.visibility = q >= 1 ? 'hidden' : '';
+        b.style.opacity = String(q);
+        b.style.visibility = q <= 0 ? 'hidden' : '';
+      });
+    };
+
+    var request = function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    var remeasure = function () { measure(); update(); };
+
+    bar.classList.add('is-linked');
+    remeasure();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    if (wide.addEventListener) wide.addEventListener('change', remeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  }
+
+
   /* ---- Active nav link -------------------------------- */
 
   var sections = document.querySelectorAll('section[id]');
@@ -220,5 +345,61 @@
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach(function (s) { spy.observe(s); });
+  }
+
+
+  /* ---- Smooth wheel scrolling ------------------------------
+     Mouse wheels move the page in hard 100px steps. Here each wheel or
+     trackpad delta moves a target, and the page glides toward it, closing
+     a fixed share of the gap every frame. Touch keeps the device's own
+     momentum, and so do keyboard, scrollbar and find-in-page: any scroll
+     this code did not make stops the glide at once.
+
+     Left alone: reduced motion, pinch/ctrl-zoom, horizontal gestures,
+     the open mobile menu, and anything inside a scrollable box. */
+
+  var GLIDE = 0.12;   /* share of the remaining distance per frame */
+
+  function scrollsInside(node, dy) {
+    for (var el = node; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.nodeType !== 1) continue;
+      var oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) {
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight) return true;
+      }
+    }
+    return false;
+  }
+
+  if (!reduceMotion && 'requestAnimationFrame' in window &&
+      !window.matchMedia('(pointer: coarse)').matches) {
+    var glideTarget = 0, glideNow = 0, gliding = false;
+
+    var glideStep = function () {
+      if (!gliding) return;
+      glideNow += (glideTarget - glideNow) * GLIDE;
+      if (Math.abs(glideTarget - glideNow) < 0.5) glideNow = glideTarget;
+      window.scrollTo(0, glideNow);
+      if (glideNow !== glideTarget) requestAnimationFrame(glideStep);
+      else gliding = false;
+    };
+
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (nav && nav.classList.contains('is-open')) return;
+      if (scrollsInside(e.target, e.deltaY)) return;
+
+      e.preventDefault();
+      var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (!gliding) glideTarget = glideNow = window.scrollY;
+      glideTarget = Math.max(0, Math.min(max, glideTarget + e.deltaY * unit));
+      if (!gliding) { gliding = true; requestAnimationFrame(glideStep); }
+    }, { passive: false });
+
+    window.addEventListener('scroll', function () {
+      if (gliding && Math.abs(window.scrollY - glideNow) > 2) gliding = false;
+    }, { passive: true });
   }
 })();

@@ -14,8 +14,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /* Anchor targets must clear the sticky header. */
-  scroll-padding-top: calc(var(--header-h) + var(--sp-5));
+  /* Anchor targets land exactly under the header: the section starts at
+     its lower edge, so nothing of the band before it shows. */
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -132,14 +133,19 @@ hr {
 }
 
 
-/* ---- German typography ----
+/* ---- German (and English) typography ----
+   The same rules run for lang="en" on /en/, written as a :lang(en) twin
+   of every selector so the specificity trap below applies identically.
    Her copy is long-form with compounds like "Grundtonbestimmung"
    and "Einfuehlungsvermoegen" that break narrow columns without
    hyphenation. Requires lang="de" on <html>. */
 
 :lang(de) p,
 :lang(de) li,
-:lang(de) blockquote {
+:lang(de) blockquote,
+:lang(en) p,
+:lang(en) li,
+:lang(en) blockquote {
   hyphens: auto;
   -webkit-hyphens: auto;
   hyphenate-limit-chars: 8 4 4;
@@ -157,7 +163,19 @@ hr {
 :lang(de) .pullquote,
 :lang(de) .quote__text,
 :lang(de) .values__item,
-:lang(de) .qual__name {
+:lang(de) .qual__name,
+:lang(en) h1,
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) .u-display,
+:lang(en) .lead,
+:lang(en) .pullquote,
+:lang(en) .quote__text,
+:lang(en) .values__item,
+:lang(en) .qual__name,
+/* header options (design-optionen.html) - display-size paragraphs */
+:lang(de) .hx-editorial__claim,
+:lang(de) .hx-card__row {
   hyphens: manual;
   -webkit-hyphens: manual;
 }

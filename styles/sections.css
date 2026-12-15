@@ -3,46 +3,126 @@
    Consumes tokens only. No literal values.
    ============================================================ */
 
-/* ---- Hero ---- */
-
-/* The hero always fills the first screen. On tall displays its content is
-   shorter than the viewport, and the next section's band showed through
-   underneath. The content is centred in the space instead.
-   Column direction on purpose: centring on the row axis would size the
-   container by the portrait's intrinsic 1200px and overflow narrow screens. */
-.hero {
-  padding-block: var(--section-y);
-  min-height: var(--hero-min-h);
+/* ---- Cover ----
+   Header option A ("Signalfläche") of design-optionen.html, chosen
+   2026-12-14 with the Erde palette: a Warm Dune field with ruled rows,
+   the claim, the CC mark and the section index. Two equal columns, which
+   every section below repeats. */
+.cover {
+  min-height: var(--cover-min-h);
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  /* No hard edge to the first section: the field melts into its band. */
+  background: linear-gradient(to bottom,
+              var(--ground-brand) calc(100% - var(--cover-fade)),
+              var(--bg-alt));
+  color: var(--on-brand);
 }
 
-/* The claim is set at display size, so the text column has to be the
-   wider one - .split--media puts the media first and would squeeze it. */
-.hero__split {
-  --split: 7fr 5fr;
-  align-items: center;
+/* With JavaScript the bar is fixed over the cover's top (components.css):
+   keep that strip free so nothing sits under it at the top of the page. */
+.js .cover { padding-top: var(--header-h); }
+
+.cover__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--sp-8);
+  padding-block: var(--sp-6);
 }
 
-/* The claim is a full sentence from Was.docx rather than a short slogan.
-   At --fs-display it ran to six lines and swamped the page, so it is set one
-   step down. If a shorter claim is ever chosen, --fs-display fits again. */
-.hero__claim {
-  font-size: var(--fs-hero);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--tr-display);
+.cover a { color: var(--on-brand); border-bottom: 1px solid transparent; }
+.cover a:hover { border-bottom-color: var(--on-brand); }
+.cover :focus-visible { outline-color: var(--on-brand); }
+
+.cover__row {
+  align-self: start;
+  margin: 0;
+  padding-block: var(--sp-2);
+  border-block: 1px solid var(--rule-on-brand);
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
 }
 
-.hero__actions {
+.cover__row--split {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
   gap: var(--sp-4);
-  margin-top: var(--sp-7);
+}
+
+.cover .lang-switch { padding: 0; border: 0; margin: 0; }
+.cover .lang-switch__item,
+.cover .lang-switch li + li::before { color: var(--on-brand); }
+.cover .lang-switch__item.is-current { border-bottom-color: var(--on-brand); }
+
+.cover__claim {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  padding-block: var(--sp-9);
+  max-width: var(--w-display);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--tr-display);
+  color: var(--on-brand);
+}
+
+.cover__mark {
+  grid-column: 1;
+  align-self: end;
+  width: var(--icon-w-lg);
+  height: auto;
+  aspect-ratio: 3824 / 1862;
+}
+
+.cover__nav { grid-column: 2; align-self: end; }
+.cover__nav ul { list-style: none; margin: 0; padding: 0; }
+.cover__nav li { margin: 0; border-bottom: 1px solid var(--rule-on-brand); }
+.cover__nav li:first-child { border-top: 1px solid var(--rule-on-brand); }
+
+.cover__nav a {
+  display: block;
+  padding-block: var(--sp-2);
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  transition: padding var(--dur-micro) var(--ease);
+}
+
+/* The index entries lean in on hover - a hint that they travel. */
+.cover__nav a:hover { padding-left: var(--sp-3); border-bottom-color: transparent; }
+
+/* The flight (main.js): while the page leaves the cover, each index entry
+   travels into its place in the bar, one after another. The entries pass
+   over the bar, so the nav rises above it; its rules step back meanwhile. */
+.cover.has-flight .cover__nav { position: relative; z-index: var(--z-flight); }
+.cover.has-flight .cover__nav a { will-change: transform, opacity; }
+.cover.is-flying .cover__nav li { border-color: transparent; }
+.cover.is-flying .cover__nav a:hover { padding-left: 0; }
+.cover.has-flight .cover__nav li { transition: border-color var(--dur-reveal) var(--ease); }
+
+@media (max-width: 47.999rem) {
+  .cover__inner { grid-template-columns: 1fr; row-gap: var(--sp-4); }
+  .cover__mark, .cover__nav { grid-column: 1; }
+  .cover__mark { order: 9; margin-top: var(--sp-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__nav a { transition: none; }
 }
 
 
 /* ---- Portrait ---- */
+
+.section-head .portrait {
+  max-width: var(--w-portrait);
+  margin-top: var(--sp-7);
+}
 
 .portrait {
   aspect-ratio: 4 / 5;
@@ -100,6 +180,23 @@
   letter-spacing: var(--tr-normal);
   color: var(--text-strong);
   margin-bottom: var(--sp-2);
+}
+
+.qual__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-4);
+}
+
+/* A quiet reference beside the name, not a call to action: muted, small,
+   lower case - the usual hairline underline says it is a link. */
+.qual__link {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tr-normal);
+  color: var(--text-muted);
 }
 
 .qual__note {

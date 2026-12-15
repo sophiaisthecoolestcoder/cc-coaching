@@ -12,7 +12,8 @@
    and keeps the system from drifting.
    ============================================================ */
 
-:root {
+:root,
+[data-palette="sand"] {
 
   /* --------------------------------------------------------
      1. COLOUR - palette "Warm Sand & Ink"
@@ -36,8 +37,16 @@
   --c-clay-rgb:    169 103 75;
   --c-white-rgb:   255 255 255;
 
-  --c-clay-wash:   rgb(var(--c-clay-rgb) / .07);   /* hover backgrounds */
-  --c-overlay:     rgb(var(--c-ink-rgb) / .97);    /* mobile nav */
+}
+
+
+/* Derived colours and semantic aliases. Declared on every [data-palette]
+   element as well as :root, so that a palette set on a single element (the
+   side-by-side cards in design-optionen.html) re-resolves them there.
+   Custom properties inherit their computed value: an alias declared on
+   :root alone would keep the root palette inside a nested palette. */
+:root,
+[data-palette] {
 
   /* CONTRAST RULE - measured against --c-sand
      --c-ink        16.1:1  AAA
@@ -76,6 +85,10 @@
      use --border-strong (--c-clay, 4.2:1). If this site ever
      gains a form, its inputs use --border-strong too. */
 
+  --c-clay-wash:   rgb(var(--c-clay-rgb) / .07);   /* hover backgrounds */
+  --c-overlay:     rgb(var(--c-ink-rgb) / .97);    /* mobile nav */
+
+
   /* Semantic aliases - prefer these in component CSS. */
   --bg:            var(--c-sand);
   --bg-alt:        var(--c-shell);
@@ -91,12 +104,43 @@
                                             contrast figures are measured
                                             against this, not --c-ink-soft */
 
+  /* Brand fields - used by the header options in design-optionen.html.
+     --signal       the palette's signature colour at full strength. For
+                    display-size type, rules, dots and large fields only.
+     --ground-brand a filled field that carries text. Equals --signal where
+                    --on-brand reaches 4.5:1 on it; a deeper shade where not.
+     --on-brand     text on --ground-brand. */
+  --label:         var(--c-clay-deep);      /* micro-caps eyebrows */
+  --spark:         var(--c-clay);           /* dots, active-nav marker */
+  --accent-on-alt: var(--c-clay-deep);      /* small accent text and */
+  --label-on-alt:  var(--label);            /* labels on a --bg-alt band;
+                     layout.css swaps them in there */
+  --signal:        var(--c-clay);
+  --logo-strong:   #008C45;   /* Vital Green, the strong green: the
+                                full-width logo of header option C, in
+                                every palette. 3.73:1 on ivory - display
+                                size only */
+  --ground-brand:  var(--c-clay-deep);
+  --on-brand:      var(--c-white);          /* 6.1:1 on clay-deep */
+  --on-brand-rgb:  var(--c-white-rgb);
+
   /* Derived surfaces. Alpha blends belong here, not in components. */
   --underline:           rgb(var(--c-clay-rgb) / .35);   /* link underline */
   --underline-on-dark:   rgb(var(--c-white-rgb) / .25);
   --border-on-dark:      rgb(var(--c-white-rgb) / .12);
   --text-muted-on-dark:  rgb(var(--c-white-rgb) / .60);  /* 6.9:1 on ink - AA */
 
+  --border-hair:   1px solid var(--c-line);
+  --shadow-header: 0 1px 0 var(--c-line),
+                   0 8px 24px rgb(var(--c-ink-rgb) / .04);
+  --rule:          rgb(var(--c-ink-rgb) / .45);    /* ruled rows on ivory and
+                                                     sand - the cover's lines */
+  --rule-on-brand: rgb(var(--on-brand-rgb) / .7);   /* hairlines on a brand
+                     field - the business-card rows. Decorative. */
+}
+
+
+:root {
 
   /* --------------------------------------------------------
      2. TYPE
@@ -125,6 +169,12 @@
   --fs-body:    1rem;        /* 16px */
   --fs-small:   0.9375rem;   /* 15px */
   --fs-micro:   0.8125rem;   /* 13px - Jost caps only */
+
+  /* Header options (design-optionen.html). */
+  --fs-statement: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+  --tr-statement: 0.06em;
+  --dot-size:   0.32em;   /* accent dot after a statement - scales with it */
+  --dot-gap:    0.3em;
 
   --lh-display: 1.08;
   --lh-h1:      1.12;
@@ -170,15 +220,23 @@
   --w-wide:    1440px;   /* full-bleed-ish container */
   --w-prose:   68ch;     /* body copy - German compounds need the room */
   --w-lead:    60ch;     /* intro paragraphs */
+  --w-palette-min: 16rem;   /* palette cards, four abreast at 1440 */
+  --w-card-min: 17rem;   /* palette cards, design-optionen.html */
   --w-display: 44rem;    /* pull quotes. Deliberately rem, not ch: ch is
                             relative to font-size, so a ch measure on
                             display type balloons to an accidental width. */
 
   --header-h:  4.5rem;
+  --w-portrait: 26rem;   /* portrait beside the Wer text */
+  --cover-min-h: 100svh; /* the cover fills the first screen */
+  --cover-fade: var(--sp-10);   /* the cover's foot melts into the first band */
   --hero-min-h: calc(100svh - var(--header-h));   /* the hero fills the first
                             screen, so the next band never shows beneath it.
                             svh, not vh: mobile browser bars must not push
                             it taller than what is actually visible. */
+  --icon-h:    1.5rem;    /* CC icon alone (assets/img/cc-icon.svg, 3824x1862) */
+  --icon-w:    2rem;
+  --icon-w-lg: clamp(5rem, 2.5rem + 10vw, 11.75rem);   /* CC icon as a centrepiece */
   --logo-h:    1.75rem;   /* raster logo, 677x112 = 4x this height (V03).
                             Once assets/logo.svg lands this can grow freely. */
 
@@ -191,10 +249,10 @@
      -------------------------------------------------------- */
 
   --radius:      2px;
-  --border-hair: 1px solid var(--c-line);
+  --radius-round: 50%;   /* dots only */
+  /* --border-hair, --shadow-header: see the colour
+     layer above - they depend on the palette. */
 
-  --shadow-header: 0 1px 0 var(--c-line),
-                   0 8px 24px rgb(var(--c-ink-rgb) / .04);
 
 
   /* --------------------------------------------------------
@@ -218,6 +276,175 @@
      -------------------------------------------------------- */
 
   --z-header:  100;
+  --z-flight:  150;   /* cover index entries on their way into the bar */
   --z-overlay: 200;
   --z-skip:    300;
+}
+
+
+/* ============================================================
+   PALETTE OPTIONS
+
+   Candidates for the final colour scheme. Set on <html>:
+     <html lang="de" data-palette="rot">
+   Without the attribute the site stays "Warm Sand & Ink" above (also
+   reachable as data-palette="sand"). It is no longer an option, only
+   the fallback the live pages use until one of the options below is
+   chosen and set on <html>.
+   The attribute works on any element, so one page can show several
+   palettes at once. Preview any page with ?palette=<name>
+   (scripts/main.js) or compare them in design-optionen.html.
+
+   All three share the earthy base of "Erde" (below), supplied
+   2026-12-14 and made the base of every option the same day:
+     Warm Ivory    #F4EDE2   page ground
+     Natural Sand  #E7DACA   alternating bands
+     Warm Dune     #D4BFA7   hairlines
+     Soft Taupe    #B99F84   decorative only
+     Earth Brown   #554638   all text, the footer, dark fields
+   and differ only in the accent - Bold Red #DF2B12, Vital Green
+   #008C45, or both, at the share given for each. The accent marks,
+   it does not fill.
+
+   Contrast, WCAG 2.x ("large" = ≥24px, or ≥18.66px bold: 3:1 suffices).
+   The neutrals are measured in the Erde block.
+     #DF2B12 on #F4EDE2    4.02:1  large / decorative only
+     #DF2B12 on #E7DACA    3.40:1  large / decorative only
+     #FFFFFF on #DF2B12    4.68:1  AA   white text on a red field
+                                        (ivory on it: 4.02, fails)
+     #B8220D on #F4EDE2    5.52:1  AA   the derived red for small text,
+     #B8220D on #E7DACA    4.67:1  AA   links and buttons - it now holds
+                                        on the sand bands too
+     #008C45 on #F4EDE2    3.73:1  large / decorative only
+     #008C45 on #E7DACA    3.16:1  large / decorative only
+     #006B35 on #F4EDE2    5.72:1  AA   the derived green for small text,
+     #006B35 on #E7DACA    4.84:1  AA   links and buttons
+     #F4EDE2 on #006B35    5.72:1  AA
+     #DF2B12 / #B8220D / #008C45 / #006B35 on #554638
+                           1.94 / 1.41 / 2.09 / 1.36:1 - no accent is
+                           used on brown; dark fields stay ivory, sand,
+                           dune and brown only.
+
+   Roles (aliases in the block above):
+     --accent      small accent text, links, buttons, focus ring
+     --accent-soft rules, quote bars, card hover edges
+     --label       micro-caps eyebrows and labels
+     --spark       the second, smallest dose: dots, active-nav marker
+     --signal      display-size accent type (header options)
+     --ground-brand a filled field that carries text
+   ============================================================ */
+
+/* Shared earthy base of the three options - the neutrals of Erde. */
+[data-palette="rot"],
+[data-palette="gruen"],
+[data-palette="duo"] {
+  --c-sand:       #F4EDE2;   /* Warm Ivory */
+  --c-shell:      #E7DACA;   /* Natural Sand */
+  --c-line:       #D4BFA7;   /* Warm Dune as hairline - decorative */
+  --c-taupe:      #B99F84;   /* Soft Taupe - decorative only */
+  --c-ink:        #554638;   /* Earth Brown */
+  --c-ink-soft:   #554638;   /* one text colour */
+  --c-stone:      #6B5C4E;
+  --c-clay-light: #D4BFA7;   /* "accent" on brown = Warm Dune */
+  --c-white:      #F4EDE2;   /* button text: ivory */
+  --c-ink-rgb:    85 70 56;
+  --c-white-rgb:  244 237 226;   /* "white" alphas on dark = ivory */
+
+  --on-brand:     #F4EDE2;
+  --on-brand-rgb: 244 237 226;
+  --text-muted-on-dark: #E7DACA;   /* 6.59:1 on brown */
+}
+
+/* ---- 1. Rot - earthy base · Red 15 % ---------------------- */
+[data-palette="rot"] {
+  --c-clay:       #DF2B12;   /* Bold Red - large type, dots, rules, fields */
+  --c-clay-deep:  #B8220D;   /* text-safe red: #DF2B12 is 4.02 on ivory */
+  --c-clay-rgb:   223 43 18;
+
+  --signal:       #DF2B12;   /* display size: 4.02:1 is enough */
+  --ground-brand: #DF2B12;
+  --on-brand:     #FFFFFF;   /* white on #DF2B12 4.68:1; ivory only 4.02 */
+  --on-brand-rgb: 255 255 255;
+  --c-white:      #FFFFFF;   /* button text on #B8220D */
+}
+
+/* ---- 2. Grün - earthy base · Green 15 % -------------------- */
+[data-palette="gruen"] {
+  --c-clay:       #008C45;
+  --c-clay-deep:  #006B35;
+  --c-clay-rgb:   0 140 69;
+
+  --signal:       #008C45;   /* display size: 3.79:1 is enough */
+  --ground-brand: #554638;   /* white on #008C45 is 4.34 - fields that
+                                carry small text stay brown */
+  --border-strong: #006B35;  /* #008C45 on sand is 2.97, under 3:1 */
+}
+
+/* ---- 3. Duo - earthy base · Green 10 % · Red 5 %
+   Green is the accent; red appears only as --spark. */
+[data-palette="duo"] {
+  --c-clay:       #008C45;
+  --c-clay-deep:  #006B35;
+  --c-clay-rgb:   0 140 69;
+
+  --signal:       #008C45;
+  --ground-brand: #554638;
+  --border-strong: #006B35;
+  --spark:        #DF2B12;
+}
+
+
+/* ============================================================
+   4. Erde - supplied 2026-12-14, the second set of options
+     Warm Ivory      #F4EDE2   40 %   page ground
+     Natural Sand    #E7DACA   25 %   alternating bands
+     Warm Dune       #D4BFA7   15 %   hairlines, filled brand fields
+     Soft Taupe      #B99F84   10 %   rules, quote bars - decorative
+     Earth Brown     #554638    5 %   all text, the footer
+     Botanical Green #587653    5 %   the one accent
+
+   Contrast, WCAG 2.x
+     #554638 on #F4EDE2    7.79:1  AAA  all text
+     #554638 on #E7DACA    6.59:1  AA
+     #554638 on #D4BFA7    5.09:1  AA   text on a dune field
+     #6B5C4E on #F4EDE2    5.53:1  AA   muted text (a lighter brown)
+     #6B5C4E on #E7DACA    4.68:1  AA
+     #F4EDE2 on #554638    7.79:1  AAA  text on the brown footer
+     #E7DACA on #554638    6.59:1  AA   muted text on the footer
+     #D4BFA7 on #554638    5.09:1  AA   links on the brown footer
+     #587653 on #F4EDE2    4.37:1  large only - just under 4.5
+     #587653 on #E7DACA    3.70:1  large only
+     #4A6346 on #F4EDE2    5.71:1  AA   the one derived shade: green
+     #4A6346 on #E7DACA    4.83:1  AA   that carries small text, links,
+     #F4EDE2 on #4A6346    5.71:1  AA   eyebrows and filled buttons
+     #B99F84 on #F4EDE2    2.16:1  decorative only - never text, never
+                                   the edge of a control
+     #587653 on #554638    1.78:1  green never sits on brown
+   ============================================================ */
+[data-palette="erde"] {
+  --c-sand:       #F4EDE2;   /* Warm Ivory */
+  --c-shell:      #E7DACA;   /* Natural Sand */
+  --c-line:       #D4BFA7;   /* Warm Dune as hairline - decorative */
+  --c-taupe:      #B99F84;   /* Soft Taupe */
+  --c-ink:        #554638;   /* Earth Brown */
+  --c-ink-soft:   #554638;   /* one text colour, as in the base above */
+  --c-stone:      #6B5C4E;
+  --c-clay:       #587653;   /* Botanical Green - large type, dots */
+  --c-clay-deep:  #4A6346;   /* text-safe green */
+  --c-clay-light: #D4BFA7;   /* "accent" on brown = Warm Dune */
+  --c-white:      #F4EDE2;   /* button text: ivory, not pure white */
+
+  --c-ink-rgb:    85 70 56;
+  --c-clay-rgb:   88 118 83;
+  --c-white-rgb:  244 237 226;
+
+  --accent-soft:   var(--c-taupe);  /* rules, quote bars, hover edges */
+  --border-strong: #4A6346;  /* control edges need 3:1 - taupe has 2.16 */
+  --signal:        #587653;  /* display size: 4.37:1 is enough */
+  --spark:         #587653;
+  --ground-brand:  #D4BFA7;  /* a Warm Dune field with brown text */
+  --on-brand:      #554638;
+  --on-brand-rgb:  85 70 56;
+  --text-muted-on-dark: #E7DACA;  /* 6.59:1 on brown; the ivory .60
+                                      blend reaches only 3.97 here */
 }

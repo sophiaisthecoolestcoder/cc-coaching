@@ -28,19 +28,60 @@
   position: relative;
 }
 
-.section--alt { background: var(--bg-alt); }
+.section--alt {
+  background: var(--bg-alt);
+  --accent: var(--accent-on-alt);   /* where the accent fails AA on the */
+  --label:  var(--label-on-alt);    /* band, the palette names a substitute */
+}
 
 .section--tight { padding-block: calc(var(--section-y) * .6); }
 
-/* Anchor offset so the sticky header never covers a heading. */
-.section[id] { scroll-margin-top: calc(var(--header-h) + var(--sp-5)); }
+/* Anchor offset: html's scroll-padding-top (base.css) already clears the
+   header. A scroll-margin here would add to it and show a strip of the
+   previous band above the section. */
 
 
-/* ---- Section header block ---- */
+/* ---- Section header block ----
+   Set like the rows of the cover: a ruled band, light uppercase. */
 
 .section-head {
   max-width: var(--w-lead);
   margin-bottom: var(--sp-8);
+}
+
+.section-head h2 {
+  margin: 0;
+  padding-block: var(--sp-2);
+  border-block: 1px solid var(--rule);
+  font-family: var(--ff-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+/* The cover's two equal columns, repeated in every section: the heading
+   row on the left, staying in view while its text scrolls past on the
+   right. */
+@media (min-width: 56rem) {
+  .section__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-8);
+    align-items: start;
+  }
+  .section__grid > * { grid-column: 2; }
+  .section__grid > .section-head {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    max-width: none;
+    margin-bottom: 0;
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+  }
+  .section__grid > .section-head + * { margin-top: 0; }
 }
 
 .section-head--center {

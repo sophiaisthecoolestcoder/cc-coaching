@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 : "${IONOS_HOST:?set IONOS_HOST (e.g. access-XXXXXXX.webspace-host.com)}"
 TARGET="${IONOS_DIR:-cc-coaching}"   # webspace folder the domain points at
 
-PUBLIC=(index.html impressum.html datenschutz.html robots.txt sitemap.xml
+PUBLIC=(index.html en impressum.html datenschutz.html robots.txt sitemap.xml
         .htaccess assets styles scripts)
 
 # Refuse to publish text that did not come from her documents.

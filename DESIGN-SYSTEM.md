@@ -80,6 +80,81 @@ On `--c-ink` (footer, mobile nav overlay):
 
 Re-run the contrast check whenever a colour changes.
 
+### Current choice (2026-12-14, "for now")
+
+The site runs on `erde`: every page sets `data-palette="erde"` on `<html>`.
+The layout follows header option A of `design-optionen.html`:
+
+- **Cover** (`.cover`, sections.css): the first screen, a Warm Dune field
+  (`--ground-brand`) with two ruled rows (name; brand and DE/EN), the claim in
+  Cormorant, the CC mark and the section index as ruled rows. Clicking an
+  index entry eases to its section (main.js, ease-in-out, 0.6-1.8 s).
+- **Bar**: the slim header carries the cover's field colour (`--ground-brand`)
+  on every page. On the one-pager it is fixed on top of the cover (the cover
+  keeps its first `--header-h` free): at the top of the page it is an empty
+  strip of the cover; scrolling, the cover slides under it, logo, DE/EN and
+  its rule fade in (`--hp`), and on wide screens the cover's index entries fly
+  one after another into the bar's nav. All of it is tied to the scroll
+  position, so scrolling back up returns everything to the cover. Reduced
+  motion: fades only. Without JavaScript the bar sits below the cover and
+  sticks. The cover's foot melts into the first band (`--cover-fade`).
+- **Anchors**: `scroll-padding-top` is exactly `--header-h`, so a section
+  always starts at the bar's lower edge - no strip of the band before it.
+- **Footer**: the cover's field colour and its ruled, light uppercase rows.
+- **Sections** (`.section__grid`, layout.css): the cover's two equal columns.
+  The heading is a ruled uppercase row in the left column and stays in view;
+  the text runs in the right column. The portrait sits under "Wer". Below
+  56rem everything stacks.
+
+### Palette options (undecided)
+
+Four candidates sit beside "Warm Sand & Ink" in `tokens.css`, each a
+`[data-palette="…"]` block with its measured contrast table. All four stand
+on the same earthy base, supplied 2026-12-14 with `erde` and made the base of
+the other three the same day:
+
+| Role | Colour | Share in `erde` |
+|---|---|---|
+| Page ground | Warm Ivory `#F4EDE2` | 40 % |
+| Alternating bands | Natural Sand `#E7DACA` | 25 % |
+| Hairlines, brand fields | Warm Dune `#D4BFA7` | 15 % |
+| Decorative rules only (2.16:1) | Soft Taupe `#B99F84` | 10 % |
+| All text (7.79:1), footer, dark fields | Earth Brown `#554638` | 5 % |
+
+They differ in the accent, which marks and never fills:
+
+| Name | Accent |
+|---|---|
+| `erde` | Botanical Green `#587653` 5 % |
+| `rot` | Bold Red `#DF2B12` 15 % |
+| `gruen` | Vital Green `#008C45` 15 % |
+| `duo` | Vital Green 10 %, Bold Red 5 % |
+
+Roles: `--accent` (small accent text, links, buttons, focus), `--accent-soft`
+(rules, bars), `--label` (micro-caps eyebrows), `--spark` (the smallest dose:
+dots, the active-nav marker - red in Duo), `--signal` (display-size
+accent type), `--ground-brand` (a filled field that carries text).
+
+Contrast consequences, all in the token comments. No accent bright enough to
+recognise reaches 4.5:1 for small text, so each has one derived, deeper shade:
+
+- `#587653` is 4.37:1 on Ivory; small green text and buttons use `#4A6346`
+  (5.71:1).
+- `#008C45` is 3.73:1 on Ivory; small text and buttons use `#006B35` (5.72:1).
+- `#DF2B12` is 4.02:1 on Ivory; small text and buttons use `#B8220D` (5.52:1,
+  4.67:1 on Sand). Text on a red field is white (4.68:1); ivory would be 4.02.
+- No accent works on Earth Brown (1.36-2.09:1). Dark fields stay ivory, sand,
+  dune and brown only; `--accent-on-dark` is Warm Dune (5.09:1).
+
+Compare them in `design-optionen.html` (also `?nur=a|b|c` for one header
+alone), or view any page in one with `?palette=<name>`. Derived colours and
+aliases are declared on `:root, [data-palette]`, so a palette also works on a
+single element.
+
+Once one palette is chosen, its values move into the `:root` block and the
+others are deleted. The same goes for the three header templates in
+`styles/header-options.css`.
+
 ---
 
 ## 2. Typography
@@ -239,8 +314,12 @@ styles/
   layout.css       containers, section rhythm, grids
   components.css   buttons, nav, cards, quote, timeline, steps, values, footer
   sections.css     hero, portrait, qualifications, testimonials, pull quote
+  header-options.css   three header candidates (design-optionen.html only)
+  design-options.css   chrome of design-optionen.html only
 scripts/
-  main.js          sticky header, mobile nav, scroll reveal, active nav link
+  main.js          sticky header, mobile nav, scroll reveal, active nav
+                   link, ?palette= preview
+  design-optionen.js   palette switch on design-optionen.html
 ```
 
 Stylesheets load in that order and the order matters - `components.css` relies on

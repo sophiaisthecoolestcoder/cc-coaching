@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design-Optionen - CC Coaching &amp; Consulting</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="assets/fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/header-options.css">
+<link rel="stylesheet" href="styles/design-options.css">
+</head>
+<body>
+<!--
+  Arbeitsseite, nicht Teil der Website. Wird von tools/deploy.sh nicht
+  hochgeladen und ist in robots.txt gesperrt.
+  Vorschautexte: nur ihr Satz aus Was.docx und freigegebene Labels.
+-->
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="do-bar">
+  <div class="do-bar__inner">
+    <span class="hx-micro do-bar__title">Design-Optionen</span>
+    <ul class="hx-list do-switch" aria-label="Farbpalette">
+        <li><button class="do-switch__btn" type="button" data-set-palette="erde" aria-pressed="false">Erde</button></li>
+        <li><button class="do-switch__btn" type="button" data-set-palette="rot" aria-pressed="false">Rot</button></li>
+        <li><button class="do-switch__btn" type="button" data-set-palette="gruen" aria-pressed="false">Grün</button></li>
+        <li><button class="do-switch__btn" type="button" data-set-palette="duo" aria-pressed="false">Duo</button></li>
+    </ul>
+    <a class="hx-micro do-bar__link" data-full-page href="index.html">Ganze Seite in dieser Palette &#8594;</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="do-intro container container--wide">
+    <h1>Farbpaletten und Header-Vorlagen</h1>
+    <p class="lead">Neu: Erde, sechs warme Töne mit Grün als einzigem Akzent. Die drei Paletten darunter stehen auf derselben erdigen Basis und setzen Rot, Grün oder beide als Akzent; drei Header. Die Palette oben in der Leiste färbt alle drei Header gleichzeitig um. Zum Vergleichen, nicht zum Veröffentlichen: Entschieden wird gemeinsam, danach wandert die gewählte Kombination in die Website.</p>
+    <p class="do-note">Quellen: <code>content/inspiration/</code> und <code>content/logo-V03/</code>. Kontrastwerte zu jeder Palette stehen in <code>styles/tokens.css</code>.</p>
+  </section>
+
+  <section class="do-block container container--wide" aria-labelledby="pal">
+    <h2 id="pal" class="do-h">Farbpaletten</h2>
+    <div class="do-palettes">
+      <article class="do-palette" data-palette="erde">
+        <div class="do-palette__head">
+          <h3>Erde</h3>
+          <button class="btn btn--ghost do-use" type="button" data-set-palette="erde" aria-pressed="false">Anwenden</button>
+        </div>
+        <p class="do-palette__desc">Ivory und Sand als Flächen, Dune für Linien und Markenflächen, Taupe für Zierlinien. Earth Brown trägt alle Schrift und den Footer. Grün ist der einzige Akzent; kleine grüne Schrift und Buttons nutzen das tiefere #4A6346 (#587653 erreicht auf Ivory nur 4,37:1).</p>
+        <div class="do-share" aria-hidden="true">
+          <span class="do-share__seg" style="--share: 40; background: var(--c-sand)"></span>
+          <span class="do-share__seg" style="--share: 25; background: var(--c-shell)"></span>
+          <span class="do-share__seg" style="--share: 15; background: var(--c-line)"></span>
+          <span class="do-share__seg" style="--share: 10; background: var(--accent-soft)"></span>
+          <span class="do-share__seg" style="--share: 5; background: var(--c-ink)"></span>
+          <span class="do-share__seg" style="--share: 5; background: var(--c-clay)"></span>
+        </div>
+        <ul class="hx-list do-chips">
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-sand)"></span><span class="do-chip__t">Warm Ivory<code>#F4EDE2 · 40 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-shell)"></span><span class="do-chip__t">Natural Sand<code>#E7DACA · 25 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-line)"></span><span class="do-chip__t">Warm Dune<code>#D4BFA7 · 15 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--accent-soft)"></span><span class="do-chip__t">Soft Taupe<code>#B99F84 · 10 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-ink)"></span><span class="do-chip__t">Earth Brown<code>#554638 · 5 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-clay)"></span><span class="do-chip__t">Botanical Green<code>#587653 · 5 %</code></span></li>
+        </ul>
+        <div class="do-sample">
+          <span class="eyebrow">Christine Clausing · Einzelcoaching</span>
+          <p class="do-sample__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</p>
+          <a class="btn btn--primary" href="index.html?palette=erde">Mehr erfahren</a>
+        </div>
+        <div class="do-sample do-sample--brand">
+          <span class="hx-icon"></span>
+          <span class="hx-micro">Coaching &amp; Consulting</span>
+        </div>
+        <div class="do-sample do-sample--dark">
+          <span class="hx-micro">Kontakt</span>
+          <a href="mailto:christine@cc-coaching.net">christine@cc-coaching.net</a>
+        </div>
+      </article>
+      <article class="do-palette" data-palette="rot">
+        <div class="do-palette__head">
+          <h3>Rot</h3>
+          <button class="btn btn--ghost do-use" type="button" data-set-palette="rot" aria-pressed="false">Anwenden</button>
+        </div>
+        <p class="do-palette__desc">Rot als einziger Akzent auf der erdigen Basis von Erde. #DF2B12 trägt große Schrift, Flächen, Linien und Punkte; kleine rote Schrift und Buttons nutzen das tiefere #B8220D, das jetzt auch auf den Sand-Bändern reicht.</p>
+        <div class="do-share" aria-hidden="true">
+          <span class="do-share__seg" style="--share: 35.8; background: var(--c-sand)"></span>
+          <span class="do-share__seg" style="--share: 22.4; background: var(--c-shell)"></span>
+          <span class="do-share__seg" style="--share: 13.4; background: var(--c-line)"></span>
+          <span class="do-share__seg" style="--share: 8.9; background: var(--c-taupe)"></span>
+          <span class="do-share__seg" style="--share: 4.5; background: var(--c-ink)"></span>
+          <span class="do-share__seg" style="--share: 15; background: var(--c-clay)"></span>
+        </div>
+        <ul class="hx-list do-chips">
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-sand)"></span><span class="do-chip__t">Warm Ivory<code>#F4EDE2</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-shell)"></span><span class="do-chip__t">Natural Sand<code>#E7DACA</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-line)"></span><span class="do-chip__t">Warm Dune<code>#D4BFA7</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-taupe)"></span><span class="do-chip__t">Soft Taupe<code>#B99F84</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-ink)"></span><span class="do-chip__t">Earth Brown<code>#554638</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-clay)"></span><span class="do-chip__t">Bold Red<code>#DF2B12 · 15 %</code></span></li>
+        </ul>
+        <div class="do-sample">
+          <span class="eyebrow">Christine Clausing · Einzelcoaching</span>
+          <p class="do-sample__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</p>
+          <a class="btn btn--primary" href="index.html?palette=rot">Mehr erfahren</a>
+        </div>
+        <div class="do-sample do-sample--brand">
+          <span class="hx-icon"></span>
+          <span class="hx-micro">Coaching &amp; Consulting</span>
+        </div>
+        <div class="do-sample do-sample--dark">
+          <span class="hx-micro">Kontakt</span>
+          <a href="mailto:christine@cc-coaching.net">christine@cc-coaching.net</a>
+        </div>
+      </article>
+      <article class="do-palette" data-palette="gruen">
+        <div class="do-palette__head">
+          <h3>Grün</h3>
+          <button class="btn btn--ghost do-use" type="button" data-set-palette="gruen" aria-pressed="false">Anwenden</button>
+        </div>
+        <p class="do-palette__desc">Vital Green als einziger Akzent auf der erdigen Basis von Erde. #008C45 trägt große Schrift, Linien und Punkte; kleine grüne Schrift und Buttons nutzen das tiefere #006B35.</p>
+        <div class="do-share" aria-hidden="true">
+          <span class="do-share__seg" style="--share: 35.8; background: var(--c-sand)"></span>
+          <span class="do-share__seg" style="--share: 22.4; background: var(--c-shell)"></span>
+          <span class="do-share__seg" style="--share: 13.4; background: var(--c-line)"></span>
+          <span class="do-share__seg" style="--share: 8.9; background: var(--c-taupe)"></span>
+          <span class="do-share__seg" style="--share: 4.5; background: var(--c-ink)"></span>
+          <span class="do-share__seg" style="--share: 15; background: var(--c-clay)"></span>
+        </div>
+        <ul class="hx-list do-chips">
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-sand)"></span><span class="do-chip__t">Warm Ivory<code>#F4EDE2</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-shell)"></span><span class="do-chip__t">Natural Sand<code>#E7DACA</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-line)"></span><span class="do-chip__t">Warm Dune<code>#D4BFA7</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-taupe)"></span><span class="do-chip__t">Soft Taupe<code>#B99F84</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-ink)"></span><span class="do-chip__t">Earth Brown<code>#554638</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-clay)"></span><span class="do-chip__t">Vital Green<code>#008C45 · 15 %</code></span></li>
+        </ul>
+        <div class="do-sample">
+          <span class="eyebrow">Christine Clausing · Einzelcoaching</span>
+          <p class="do-sample__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</p>
+          <a class="btn btn--primary" href="index.html?palette=gruen">Mehr erfahren</a>
+        </div>
+        <div class="do-sample do-sample--brand">
+          <span class="hx-icon"></span>
+          <span class="hx-micro">Coaching &amp; Consulting</span>
+        </div>
+        <div class="do-sample do-sample--dark">
+          <span class="hx-micro">Kontakt</span>
+          <a href="mailto:christine@cc-coaching.net">christine@cc-coaching.net</a>
+        </div>
+      </article>
+      <article class="do-palette" data-palette="duo">
+        <div class="do-palette__head">
+          <h3>Duo</h3>
+          <button class="btn btn--ghost do-use" type="button" data-set-palette="duo" aria-pressed="false">Anwenden</button>
+        </div>
+        <p class="do-palette__desc">Erdige Basis wie Erde. Grün führt, Rot nur in kleinster Dosis: Punkte und die Markierung im Menü.</p>
+        <div class="do-share" aria-hidden="true">
+          <span class="do-share__seg" style="--share: 35.8; background: var(--c-sand)"></span>
+          <span class="do-share__seg" style="--share: 22.4; background: var(--c-shell)"></span>
+          <span class="do-share__seg" style="--share: 13.4; background: var(--c-line)"></span>
+          <span class="do-share__seg" style="--share: 8.9; background: var(--c-taupe)"></span>
+          <span class="do-share__seg" style="--share: 4.5; background: var(--c-ink)"></span>
+          <span class="do-share__seg" style="--share: 10; background: var(--c-clay)"></span>
+          <span class="do-share__seg" style="--share: 5; background: var(--spark)"></span>
+        </div>
+        <ul class="hx-list do-chips">
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-sand)"></span><span class="do-chip__t">Warm Ivory<code>#F4EDE2</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-shell)"></span><span class="do-chip__t">Natural Sand<code>#E7DACA</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-line)"></span><span class="do-chip__t">Warm Dune<code>#D4BFA7</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-taupe)"></span><span class="do-chip__t">Soft Taupe<code>#B99F84</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-ink)"></span><span class="do-chip__t">Earth Brown<code>#554638</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--c-clay)"></span><span class="do-chip__t">Vital Green<code>#008C45 · 10 %</code></span></li>
+            <li class="do-chip"><span class="do-chip__c" style="background: var(--spark)"></span><span class="do-chip__t">Bold Red<code>#DF2B12 · 5 %</code></span></li>
+        </ul>
+        <div class="do-sample">
+          <span class="eyebrow">Christine Clausing · Einzelcoaching</span>
+          <p class="do-sample__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</p>
+          <a class="btn btn--primary" href="index.html?palette=duo">Mehr erfahren</a>
+        </div>
+        <div class="do-sample do-sample--brand">
+          <span class="hx-icon"></span>
+          <span class="hx-micro">Coaching &amp; Consulting</span>
+        </div>
+        <div class="do-sample do-sample--dark">
+          <span class="hx-micro">Kontakt</span>
+          <a href="mailto:christine@cc-coaching.net">christine@cc-coaching.net</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="do-block" aria-labelledby="ha">
+    <div class="container container--wide">
+      <h2 id="ha" class="do-h">Header A · Signalfläche</h2>
+      <p class="do-note">Nach Visitenkarte und Logo-Fläche: die ganze erste Seite in der Markenfarbe, Angaben auf weißen Haarlinien.</p>
+    </div>
+    <header class="hx hx-card" id="hx-a">
+      <p class="hx-card__row">Christine Clausing</p>
+      <div class="hx-card__row do-row-split">
+        <span>Coaching &amp; Consulting</span>
+        <ul class="hx-list hx-lang hx-micro" aria-label="Sprache">
+          <li><span aria-current="page">DE</span></li>
+          <li><a href="en/" hreflang="en" lang="en">EN</a></li>
+        </ul>
+      </div>
+      <h1 class="hx-card__claim">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</h1>
+      <div class="hx-card__foot"><span class="hx-icon" role="img" aria-label="CC"></span></div>
+      <ul class="hx-list hx-card__nav">
+          <li><a href="index.html#was">Was</a></li>
+          <li><a href="index.html#wer">Wer</a></li>
+          <li><a href="index.html#wie">Wie</a></li>
+          <li><a href="index.html#werte">Werte</a></li>
+          <li><a href="index.html#referenzen">Referenzen</a></li>
+      </ul>
+    </header>
+  </section>
+
+  <section class="do-block" aria-labelledby="hb">
+    <div class="container container--wide">
+      <h2 id="hb" class="do-h">Header B · Entwurf</h2>
+      <p class="do-note">Nach dem Entwurfsboard: ruhige Leiste, gesperrte Versalien, der Punkt als Akzent, nummerierter Index auf Haarlinien.</p>
+    </div>
+    <header class="hx hx-draft" id="hx-b">
+      <div class="hx-draft__bar">
+        <span class="hx-icon" role="img" aria-label="CC Coaching &amp; Consulting"></span>
+        <ul class="hx-list hx-draft__nav">
+          <li><a class="hx-micro" href="index.html#was" aria-current="true">Was</a></li>
+          <li><a class="hx-micro" href="index.html#wer">Wer</a></li>
+          <li><a class="hx-micro" href="index.html#wie">Wie</a></li>
+          <li><a class="hx-micro" href="index.html#werte">Werte</a></li>
+          <li><a class="hx-micro" href="index.html#referenzen">Referenzen</a></li>
+        </ul>
+        <ul class="hx-list hx-lang hx-micro" aria-label="Sprache">
+          <li><span aria-current="page">DE</span></li>
+          <li><a href="en/" hreflang="en" lang="en">EN</a></li>
+        </ul>
+      </div>
+      <div class="hx-draft__body">
+        <h1 class="hx-draft__statement">Ich begleite, berate und unterstütze Menschen in ihrer Entwicklung.</h1>
+      </div>
+      <nav class="hx-draft__index" aria-label="Übersicht">
+        <ol>
+          <li><a href="index.html#was">Was</a></li>
+          <li><a href="index.html#wer">Wer</a></li>
+          <li><a href="index.html#wie">Wie</a></li>
+          <li><a href="index.html#werte">Werte</a></li>
+          <li><a href="index.html#referenzen">Referenzen</a></li>
+        </ol>
+      </nav>
+    </header>
+  </section>
+
+  <section class="do-block" aria-labelledby="hc">
+    <div class="container container--wide">
+      <h2 id="hc" class="do-h">Header C · Editorial</h2>
+      <p class="do-note">Nach der Header-Referenz: Spaltenlabels in eckigen Klammern, darunter das Logo selbst in voller Breite, flach und in Vital Green (#008C45), in jeder Palette.</p>
+    </div>
+    <header class="hx hx-editorial" id="hx-c">
+      <div class="hx-editorial__top">
+        <p class="hx-editorial__claim">CC Coaching &amp; Consulting</p>
+        <ul class="hx-list hx-editorial__nav">
+          <li><a href="index.html#was">Was</a></li>
+          <li><a href="index.html#wer">Wer</a></li>
+          <li><a href="index.html#wie">Wie</a></li>
+          <li><a href="index.html#werte">Werte</a></li>
+          <li><a href="index.html#referenzen">Referenzen</a></li>
+          <li><a href="en/" hreflang="en" lang="en">EN</a></li>
+        </ul>
+      </div>
+      <div class="hx-editorial__stage">
+        <svg class="hx-editorial__logo" viewBox="0 0 11223 1863" role="img" aria-label="CC Coaching &amp; Consulting"><use href="assets/img/logo.svg#logo"/></svg>
+      </div>
+    </header>
+  </section>
+
+</main>
+
+<script src="scripts/design-optionen.js" defer></script>
+</body>
+</html>
