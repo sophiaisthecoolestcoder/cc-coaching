@@ -105,7 +105,9 @@ The layout follows header option A of `design-optionen.html`:
   always starts at the bar's lower edge - no strip of the band before it.
 - **Footer**: its own compact layout in the cover's colours (field, text,
   hairlines; the closing rule in `--rule-on-brand-soft`), a distinct band
-  with a clean edge.
+  with a clean edge at rest. Only while it scrolls up does the edge above
+  it soften briefly into its colour (`--fs`, `--fade-eased`, `--footer-fade`)
+  and firm up again once the footer is fully in view.
 - **Sections** (`.section__grid`, layout.css): the cover's two equal columns.
   The heading is a ruled uppercase row in the left column and stays in view;
   the text runs in the right column. The portrait sits under "Wer". Below

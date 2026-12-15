@@ -234,6 +234,20 @@
   --w-portrait: 26rem;   /* portrait beside the Wer text */
   --cover-min-h: 100svh; /* the cover fills the first screen */
   --cover-fade: var(--sp-10);   /* the cover's foot melts into the first band */
+  /* A fade from nothing into currentColor along an ease-in-out curve
+     (smoothstep, sampled in nine stops): it leaves and arrives with no
+     visible seam, which a straight two-stop gradient cannot do. */
+  --fade-eased: linear-gradient(to bottom,
+    transparent 0%,
+    color-mix(in oklab, currentColor 4.3%, transparent) 12.5%,
+    color-mix(in oklab, currentColor 15.6%, transparent) 25%,
+    color-mix(in oklab, currentColor 31.6%, transparent) 37.5%,
+    color-mix(in oklab, currentColor 50%, transparent) 50%,
+    color-mix(in oklab, currentColor 68.4%, transparent) 62.5%,
+    color-mix(in oklab, currentColor 84.4%, transparent) 75%,
+    color-mix(in oklab, currentColor 95.7%, transparent) 87.5%,
+    currentColor 100%);
+  --footer-fade: min(var(--cover-fade), var(--section-y));   /* the footer's way in */
   --hero-min-h: calc(100svh - var(--header-h));   /* the hero fills the first
                             screen, so the next band never shows beneath it.
                             svh, not vh: mobile browser bars must not push
