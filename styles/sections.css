@@ -105,9 +105,12 @@
    over the bar, so the nav rises above it; its rules step back meanwhile. */
 .cover.has-flight .cover__nav { position: relative; z-index: var(--z-flight); }
 .cover.has-flight .cover__nav a { will-change: transform, opacity; }
-.cover.is-flying .cover__nav li { border-color: transparent; }
+/* Each entry's rules fade with its own flight (--line, set by main.js):
+   they leave as the title lifts off and are back as it lands. */
+.cover.has-flight .cover__nav li {
+  border-color: rgb(var(--on-brand-rgb) / calc(var(--rule-on-brand-a) * var(--line, 1)));
+}
 .cover.is-flying .cover__nav a:hover { padding-left: 0; }
-.cover.has-flight .cover__nav li { transition: border-color var(--dur-reveal) var(--ease); }
 
 @media (max-width: 47.999rem) {
   .cover__inner { grid-template-columns: 1fr; row-gap: var(--sp-4); }

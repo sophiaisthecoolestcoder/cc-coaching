@@ -301,6 +301,7 @@
       coverLinks.concat(barLinks).forEach(function (a) {
         if (!a) return;
         a.style.transform = a.style.transformOrigin = '';
+        if (a.parentNode && a.parentNode.style) a.parentNode.style.removeProperty('--line');
         a.style.opacity = a.style.visibility = '';
       });
     };
@@ -370,6 +371,9 @@
         a.style.transform = lp > 0
           ? 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'
           : '';
+        /* The entry's rules: gone over the first half of the way out,
+           back over the last half of the way home. */
+        a.parentNode.style.setProperty('--line', clamp01(1 - lp * 2).toFixed(3));
         a.style.opacity = String(1 - q);
         a.style.visibility = q >= 1 ? 'hidden' : '';
         b.style.opacity = String(q);
