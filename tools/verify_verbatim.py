@@ -19,7 +19,7 @@ corpus = "\n".join(source)
 # Not her prose. Imported from the generator so the two can never drift apart:
 # anything the page shows that is not in her documents must be declared there.
 from build_index import (UI, UI_EN, CHROME_DE, VALUES_EN, LANG_NAMES,
-                         TIMELINE, QUALS)
+                         TIMELINE, QUALS, PAULA_SITE)
 
 COMMON = {
     "Christine Clausing", "CC Coaching & Consulting",
@@ -29,6 +29,7 @@ COMMON = {
 # Link labels after a qualification (tonkraft.net, ...): her instructions,
 # declared with the link in QUALS.
 COMMON.update(_link[1] for _n, _d, _link in QUALS if _link)
+COMMON.add(PAULA_SITE[1])   # Paula's website, the same instruction
 for _name, _code in LANG_NAMES.values():
     COMMON.update({_name, _code})
 

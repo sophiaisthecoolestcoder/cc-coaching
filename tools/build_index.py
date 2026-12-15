@@ -191,6 +191,8 @@ assert REF[15] == "Pia" and REF[22] == "piaheld.com", "Pia attribution lines mov
 # Paula's reference was sent as a message, not a document; it is kept verbatim
 # in Referenz-Paula.txt - two paragraphs, then her own one-line attribution.
 assert len(PAULA) == 3 and PAULA[2].startswith("Paula,"), "Paula reference changed shape"
+# Her website, shown like Pia's under the attribution: instruction of 2026-12-15.
+PAULA_SITE = ("https://paulaschierholt.com", "paulaschierholt.com")
 
 assert HERO_H1 in WAS[1], "hero heading must be a verbatim excerpt of Was.docx"
 assert HERO_LEAD in WAS[1], "hero lead must be a verbatim excerpt of Was.docx"
@@ -472,7 +474,10 @@ def build(lang):
         <blockquote class="quote"{q} data-reveal>
           <p class="quote__text">{esc(PAULA[0])}</p>
           <p class="quote__text">{esc(PAULA[1])}</p>
-          <cite class="testimonial__meta"><span>{esc(PAULA[2])}</span></cite>
+          <cite class="testimonial__meta">
+            <span>{esc(PAULA[2])}</span>
+            <span><a href="{PAULA_SITE[0]}" rel="noopener">{esc(PAULA_SITE[1])}</a></span>
+          </cite>
         </blockquote>
       </div>
     </div>
