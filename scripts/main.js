@@ -234,6 +234,7 @@
   if (bar && cover && 'requestAnimationFrame' in window) {
     var STAGGER = 0.06;   /* delay between entries, as a share of p */
     var LAND = 0.15;      /* last share of each flight: the crossfade */
+    var COLOUR = 0.3;     /* last share of p: the bar turns ivory */
     var coverLinks = Array.prototype.slice.call(cover.querySelectorAll('.cover__nav a'));
     var barLinks = coverLinks.map(function (a) {
       return bar.querySelector('.nav__list a[href="' + a.getAttribute('href') + '"]');
@@ -283,6 +284,10 @@
       var y = window.scrollY;
       var p = clamp01(y / span);
       bar.style.setProperty('--hp', p.toFixed(3));
+      /* The bar keeps the cover's colour for most of the way and only turns
+         ivory at the end, as the next section comes up under it: eased
+         over the last COLOUR share of p. */
+      bar.style.setProperty('--hc', easeScroll(clamp01((p - (1 - COLOUR)) / COLOUR)).toFixed(3));
       cover.style.setProperty('--hp', p.toFixed(3));   /* softens its edge */
       bar.classList.toggle('is-shown', p > 0.02);
       if (!flight) return;

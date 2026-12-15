@@ -109,8 +109,9 @@
    The bar's own colour is the page ground (--bg) with a --rule beneath.
    On the one-pager it starts as a strip of the cover and changes into
    that: --hp (header progress, 0 on the cover, 1 once the cover has gone;
-   set by main.js, 1 everywhere else) fades the ivory layer and the rule
-   in over the cover's field colour. */
+   set by main.js, 1 everywhere else) fades logo and controls in; --hc,
+   which stays 0 until late in the scroll and then eases to 1, fades the
+   ivory layer and the rule in over the cover's field colour. */
 
 .site-header {
   position: sticky;
@@ -130,7 +131,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: var(--hp, 1);
+  opacity: var(--hc, 1);
   pointer-events: none;
 }
 
