@@ -396,32 +396,6 @@
   }
 
 
-  /* ---- Last section -> footer -----------------------------
-     The mirror of the cover's edge: as the footer scrolls up into view,
-     the lower edge of the section above it softens into the footer's
-     colour (--fp, 0 when the footer appears, 1 when it is fully shown). */
-
-  var footer = document.querySelector('.site-footer');
-  var lastMain = footer && footer.previousElementSibling;
-  var lead = lastMain && lastMain.tagName === 'MAIN' ? lastMain.lastElementChild : null;
-
-  if (lead && lead.classList.contains('section') && 'requestAnimationFrame' in window) {
-    var footTicking = false;
-    var footUpdate = function () {
-      footTicking = false;
-      var top = footer.getBoundingClientRect().top;
-      var fp = Math.max(0, Math.min(1, (window.innerHeight - top) / footer.offsetHeight));
-      lead.style.setProperty('--fp', easeScroll(fp).toFixed(3));
-    };
-    lead.classList.add('is-footer-lead');
-    footUpdate();
-    window.addEventListener('scroll', function () {
-      if (!footTicking) { footTicking = true; requestAnimationFrame(footUpdate); }
-    }, { passive: true });
-    window.addEventListener('resize', footUpdate);
-  }
-
-
   /* ---- Active nav link -------------------------------- */
 
   var sections = document.querySelectorAll('section[id]');
