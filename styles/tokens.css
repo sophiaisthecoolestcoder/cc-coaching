@@ -135,6 +135,8 @@
                    0 8px 24px rgb(var(--c-ink-rgb) / .04);
   --rule:          rgb(var(--c-ink-rgb) / .45);    /* ruled rows on ivory and
                                                      sand - the cover's lines */
+  --rule-soft:     rgb(var(--c-ink-rgb) / .16);   /* the bar's lower edge -
+                     present, but quieter than the ruled rows */
   --rule-on-brand: rgb(var(--on-brand-rgb) / .7);   /* hairlines on a brand
                      field - the business-card rows. Decorative. */
 }

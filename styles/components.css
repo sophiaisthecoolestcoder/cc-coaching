@@ -135,7 +135,7 @@
 }
 
 .site-header::before { background: var(--bg); }
-.site-header::after { top: auto; border-bottom: 1px solid var(--rule); }
+.site-header::after { top: auto; border-bottom: 1px solid var(--rule-soft); }
 
 /* One-pager, with JavaScript: the bar is fixed on top of the cover. The
    cover keeps its first header-height free, so at the top of the page the

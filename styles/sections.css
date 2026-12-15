@@ -20,16 +20,17 @@
   color: var(--on-brand);
 }
 
-/* With JavaScript the bar is fixed over the cover's top (components.css):
-   keep that strip free so nothing sits under it at the top of the page. */
-.js .cover { padding-top: var(--header-h); }
+/* Equal margins above the first rule and below the last, as on the
+   business card the cover is drawn from (04-visitenkarte-rot.jpeg: 60 and
+   62 px on 1033). One header height each, so with JavaScript - the bar
+   fixed over the cover's top - nothing sits under the bar at rest. */
+.cover__inner { padding-block: var(--header-h); }
 
 .cover__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto 1fr auto;
   column-gap: var(--sp-8);
-  padding-block: var(--sp-6);
 }
 
 .cover a { color: var(--on-brand); border-bottom: 1px solid transparent; }
