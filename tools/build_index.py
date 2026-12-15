@@ -56,6 +56,10 @@ TIMELINE = [
 # of 2026-12-14; the intraactplus.de and spreewaelder-kulturstiftung.de
 # links: instructions of 2026-12-15.
 # Third field: optional link shown after the name.
+# The words of the meta description and link preview (instruction of
+# 2026-12-15), joined with " · ".
+META_TERMS = ("Christine Clausing", "Coaching & Consulting", "Einzelcoaching")
+
 QUALS = [
     ("Diplom-Kauffrau",
      "Studium der Betriebswirtschaftslehre, M\u00fcnchen", None),
@@ -234,9 +238,12 @@ def build(lang):
     foot_nav = "\n".join(
         f'          <li><a href="#{a}">{esc(C[k])}</a></li>' for a, k in nav_items)
 
-    meta_desc = ("PLACEHOLDER - meta description to be written by Christine Clausing."
-                 if en else
-                 "PLATZHALTER - Meta-Beschreibung muss von Christine Clausing formuliert werden.")
+    # Meta description and link preview: only these three terms, for now -
+    # instruction of 2026-12-15. The same on /en/ until there is English copy.
+    meta_desc = esc(" · ".join(META_TERMS))
+    og_title = esc(" · ".join(META_TERMS[:2]))
+    og_url = SITE + ("en/" if en else "")
+    og_locale = "en_GB" if en else "de_DE"
 
     head = f"""<!doctype html>
 <html lang="{lang}" data-palette="erde">
@@ -245,6 +252,11 @@ def build(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CC</title>
 <meta name="description" content="{meta_desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{og_url}">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{meta_desc}">
+<meta property="og:locale" content="{og_locale}">
 <meta name="robots" content="noindex">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="alternate" hreflang="de" href="{SITE}">

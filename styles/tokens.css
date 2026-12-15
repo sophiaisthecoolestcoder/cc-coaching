@@ -169,7 +169,8 @@
                    needs a smaller size than a short slogan would. */
   --fs-h3:      clamp(1.25rem,  1.10rem + 0.7vw, 1.50rem);
   --fs-lead:    clamp(1.0625rem, 1.00rem + 0.3vw, 1.25rem);
-  --fs-quote:   clamp(1.0625rem, 1.00rem + 0.3vw, 1.25rem);  /* testimonials */
+  --fs-quote:   clamp(1.1875rem, 1.10rem + 0.3vw, 1.25rem);  /* testimonials: Cormorant
+                  runs small, so it never drops below 19px */
   --fs-body:    1rem;        /* 16px */
   --fs-small:   0.9375rem;   /* 15px */
   --fs-micro:   0.8125rem;   /* 13px - Jost caps only */
@@ -283,6 +284,14 @@
   --z-flight:  150;   /* cover index entries on their way into the bar */
   --z-overlay: 200;
   --z-skip:    300;
+}
+
+/* Phones: the rhythm tightens. A full desktop band of air above and
+   below every section reads as empty screens on a small display. */
+@media (max-width: 47.999rem) {
+  :root {
+    --section-y: var(--sp-8);
+  }
 }
 
 

@@ -49,6 +49,10 @@
   margin-bottom: var(--sp-8);
 }
 
+@media (max-width: 47.999rem) {
+  .section-head { margin-bottom: var(--sp-6); }
+}
+
 .section-head h2 {
   margin: 0;
   padding-block: var(--sp-2);

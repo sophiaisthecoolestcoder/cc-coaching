@@ -352,6 +352,10 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   padding-left: var(--sp-6);
 }
 
+@media (max-width: 47.999rem) {
+  .quote { padding-left: var(--sp-4); }   /* keeps the narrow measure for the words */
+}
+
 .quote__text {
   color: var(--text-strong);
   letter-spacing: var(--tr-normal);

@@ -112,10 +112,31 @@
 }
 .cover.is-flying .cover__nav a:hover { padding-left: 0; }
 
+/* Phones: the whole cover fits the first screen. The two name rows close
+   up into one ruled block and are set a step smaller, so "Coaching &
+   Consulting" and DE / EN share one line; the claim takes the spare
+   height; the index and the mark follow. The top margin stays one bar
+   height - the bar rests over it - the bottom is a step less. */
 @media (max-width: 47.999rem) {
-  .cover__inner { grid-template-columns: 1fr; row-gap: var(--sp-4); }
+  .cover__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    row-gap: 0;
+    padding-bottom: var(--sp-7);
+  }
+  .cover__row { font-size: var(--fs-small); }
+  .cover__row + .cover__row { border-top: 0; }
+  .cover__claim { padding-block: var(--sp-7); }
   .cover__mark, .cover__nav { grid-column: 1; }
-  .cover__mark { order: 9; margin-top: var(--sp-6); }
+  .cover__mark { order: 9; margin-top: var(--sp-7); }
+}
+
+/* Short phones (iPhone SE and the like): less air around the claim, so
+   the mark still sits on the first screen. */
+@media (max-width: 47.999rem) and (max-height: 45rem) {
+  .cover__inner { padding-bottom: var(--sp-6); }
+  .cover__claim { padding-block: var(--sp-5); }
+  .cover__mark { margin-top: var(--sp-5); }
 }
 
 @media (prefers-reduced-motion: reduce) {
