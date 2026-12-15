@@ -487,8 +487,8 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 
 
 /* ---- Footer ----
-   Closes the page the way the cover opens it: the same field colour and
-   the same ruled, light uppercase rows. */
+   Its own layout, in the cover's colours: the same field, the same text
+   colour and hairlines. */
 
 .site-footer {
   background: var(--ground-brand);
@@ -509,12 +509,8 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 .site-footer :focus-visible { outline-color: var(--on-brand); }
 
 .site-footer__title {
-  display: block;
-  padding-block: var(--sp-2);
-  border-block: 1px solid var(--rule-on-brand);
-  font-family: var(--ff-body);
-  font-weight: var(--fw-light);
-  font-size: var(--fs-lead);
+  font-family: var(--ff-micro);
+  font-size: var(--fs-micro);
   text-transform: uppercase;
   letter-spacing: var(--tr-micro);
   color: var(--on-brand);

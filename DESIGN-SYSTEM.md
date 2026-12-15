@@ -100,7 +100,7 @@ The layout follows header option A of `design-optionen.html`:
   sticks. The cover's foot melts into the first band (`--cover-fade`).
 - **Anchors**: `scroll-padding-top` is exactly `--header-h`, so a section
   always starts at the bar's lower edge - no strip of the band before it.
-- **Footer**: the cover's field colour and its ruled, light uppercase rows.
+- **Footer**: its own layout in the cover's colours (field, text, hairlines).
 - **Sections** (`.section__grid`, layout.css): the cover's two equal columns.
   The heading is a ruled uppercase row in the left column and stays in view;
   the text runs in the right column. The portrait sits under "Wer". Below
