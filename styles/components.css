@@ -494,17 +494,19 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 
 /* The way in mirrors the way out of the cover: the last section's lower
    edge is hard at rest and, as the footer comes up (--fp, set by main.js
-   on the section it marks .is-footer-lead), melts into the footer's
-   colour. At 0 both stops sit at 100%: a hard edge. */
-.js .is-footer-lead {
-  background: linear-gradient(to bottom,
-              var(--bg) calc(100% - var(--cover-fade) * var(--fp, 0)),
-              var(--ground-brand));
-}
-.js .section--alt.is-footer-lead {
-  background: linear-gradient(to bottom,
-              var(--bg-alt) calc(100% - var(--cover-fade) * var(--fp, 0)),
-              var(--ground-brand));
+   on the section it marks .is-footer-lead), its whole lower margin melts
+   into the footer's colour along an eased curve, so there is no seam
+   where the fade begins or where it meets the footer. */
+.js .is-footer-lead::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--footer-fade);
+  color: var(--ground-brand);
+  background: var(--fade-eased);
+  opacity: var(--fp, 0);
+  pointer-events: none;
 }
 
 .site-footer a {
