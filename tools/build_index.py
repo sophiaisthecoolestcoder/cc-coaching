@@ -53,7 +53,9 @@ TIMELINE = [
 
 # No full stop at the end of timeline and qualification lines, and
 # "SaMa Sonologin" with a space plus the tonkraft.net link: her instructions
-# of 2026-12-14. Third field: optional link shown after the name.
+# of 2026-12-14; the intraactplus.de and spreewaelder-kulturstiftung.de
+# links: instructions of 2026-12-15.
+# Third field: optional link shown after the name.
 QUALS = [
     ("Diplom-Kauffrau",
      "Studium der Betriebswirtschaftslehre, M\u00fcnchen", None),
@@ -63,9 +65,11 @@ QUALS = [
      "Grundtonbestimmung nach dem Nadabrahma-System von Vemu Mukunda. Mitglied im Institut f\u00fcr Tonkraft",
      ("https://tonkraft.net", "tonkraft.net")),
     ("Intraact-Konzept",
-     "Verhaltenstherapeutischer Ansatz mit dem Fokus auf Bindung und Beziehung", None),
+     "Verhaltenstherapeutischer Ansatz mit dem Fokus auf Bindung und Beziehung",
+     ("https://www.intraactplus.de", "intraactplus.de")),
     ("Kuratorin der Spreew\u00e4lder Kulturstiftung",
-     "Ehrenamtliches Engagement f\u00fcr Kultur und Region", None),
+     "Ehrenamtliches Engagement f\u00fcr Kultur und Region",
+     ("https://www.spreewaelder-kulturstiftung.de", "spreewaelder-kulturstiftung.de")),
 ]
 
 

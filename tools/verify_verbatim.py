@@ -25,8 +25,10 @@ COMMON = {
     "Christine Clausing", "CC Coaching & Consulting",
     "Coaching & Consulting",   # the brand name, second row of the cover
     "christine@cc-coaching.net", "© 2026 Christine Clausing", "·",
-    "tonkraft.net",
 }
+# Link labels after a qualification (tonkraft.net, ...): her instructions,
+# declared with the link in QUALS.
+COMMON.update(_link[1] for _n, _d, _link in QUALS if _link)
 for _name, _code in LANG_NAMES.values():
     COMMON.update({_name, _code})
 

@@ -136,6 +136,18 @@
     return Math.max(0, Math.min(y, max));
   }
 
+  /* The stretch of the page over which the cover hands over to the bar
+     (set by the Cover -> bar block below; 0 while there is no flight). */
+  var coverZone = 0;
+  var ZONE_MS = 1700;   /* a journey across the whole cover zone takes this long */
+
+  /* Cubic Hermite from 0 to 1 with start and end slopes m0, m1
+     (in units of the segment's average speed). */
+  function hermite(t, m0, m1) {
+    var t2 = t * t, t3 = t2 * t;
+    return (-2 * t3 + 3 * t2) + (t3 - 2 * t2 + t) * m0 + (t3 - t2) * m1;
+  }
+
   function scrollToElement(el, done) {
     var start = window.scrollY;
     var end = targetOffset(el);
@@ -149,7 +161,40 @@
 
     /* Longer journeys take longer, so the speed stays calm: about 0.6 s
        for a screen, never more than 1.8 s for the whole page. */
-    var dur = Math.min(1800, Math.max(600, 500 + Math.sqrt(Math.abs(dist)) * 18));
+    var calm = function (d) { return Math.min(1800, Math.max(600, 500 + Math.sqrt(Math.abs(d)) * 18)); };
+    var dur = calm(dist);
+    var pos = function (p) { return start + dist * easeScroll(p); };
+
+    /* Across the cover the titles fly into the bar, tied to the scroll
+       position: that stretch is travelled slowly, so they glide rather
+       than rush. The journey is split at the zone's edge into two
+       segments joined at the same speed, so there is no jolt. */
+    var lo = Math.min(start, end), hi = Math.max(start, end);
+    var inZone = coverZone > 0 ? Math.max(0, Math.min(hi, coverZone) - lo) : 0;
+    if (inZone >= 2) {
+      var tz = Math.max(700, ZONE_MS * inZone / coverZone);
+      var rest = Math.abs(dist) - inZone;
+      if (rest < 2) {
+        dur = tz;
+      } else {
+        var tr = Math.max(500, calm(rest) - 200);
+        var down = dist > 0;
+        var d1 = down ? inZone : rest, t1 = down ? tz : tr;
+        var d2 = down ? rest : inZone, t2 = down ? tr : tz;
+        /* Speed at the joint: the zone side eases in (or out) quadratically,
+           the other side never exceeds what keeps it monotone. */
+        var vz = 2 * inZone / tz, vr = 2.5 * rest / tr;
+        var v = Math.min(vz, vr);
+        var sgn = down ? 1 : -1;
+        dur = t1 + t2;
+        pos = function (p) {
+          var t = p * dur;
+          if (t < t1) return start + sgn * d1 * hermite(t / t1, 0, v * t1 / d1);
+          return start + sgn * (d1 + d2 * hermite((t - t1) / t2, v * t2 / d2, 0));
+        };
+      }
+    }
+
     var t0 = performance.now();
     var finished = false;
 
@@ -169,7 +214,7 @@
     requestAnimationFrame(function frame(now) {
       if (finished) return;
       var p = Math.min(1, (now - t0) / dur);
-      window.scrollTo(0, start + dist * easeScroll(p));
+      window.scrollTo(0, pos(p));
       if (p < 1) requestAnimationFrame(frame);
       else complete();
     });
@@ -235,12 +280,14 @@
     var STAGGER = 0.06;   /* delay between entries, as a share of p */
     var LAND = 0.15;      /* last share of each flight: the crossfade */
     var COLOUR = 0.3;     /* last share of p: the bar turns ivory */
+    var TAU = 320;        /* ms: how far the titles trail behind the scroll */
     var coverLinks = Array.prototype.slice.call(cover.querySelectorAll('.cover__nav a'));
     var barLinks = coverLinks.map(function (a) {
       return bar.querySelector('.nav__list a[href="' + a.getAttribute('href') + '"]');
     });
     var wide = window.matchMedia('(min-width: 60rem)');
     var span = 1, flights = [], flight = false, ticking = false;
+    var fp = 0, lastT = 0;   /* the titles' own progress, trailing p */
 
     var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
 
@@ -266,6 +313,9 @@
       cover.classList.toggle('has-flight', flight);
       bar.classList.toggle('has-flight', flight);
       flights = [];
+      fp = clamp01(window.scrollY / span);
+      lastT = 0;
+      coverZone = flight ? span : 0;
       if (!flight) return;
       var y = window.scrollY;
       coverLinks.forEach(function (a, i) {
@@ -279,7 +329,7 @@
       });
     };
 
-    var update = function () {
+    var update = function (now) {
       ticking = false;
       var y = window.scrollY;
       var p = clamp01(y / span);
@@ -291,13 +341,24 @@
       cover.style.setProperty('--hp', p.toFixed(3));   /* softens its edge */
       bar.classList.toggle('is-shown', p > 0.02);
       if (!flight) return;
-      cover.classList.toggle('is-flying', p > 0);
+
+      /* The titles do not follow the scroll one to one: their progress
+         trails it with a soft time constant, so a quick flick of the wheel
+         still lets them glide into place. */
+      now = now || performance.now();
+      var dt = lastT ? Math.min(100, now - lastT) : 0;
+      lastT = now;
+      fp += (p - fp) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(p - fp) < 0.0005) fp = p;
+      else request();
+      if (fp === p) lastT = 0;
+      cover.classList.toggle('is-flying', fp > 0);
 
       var n = flights.length;
       var win = 1 - (n - 1) * STAGGER;
       flights.forEach(function (f, i) {
         var a = coverLinks[i], b = barLinks[i];
-        var lp = clamp01((p - i * STAGGER) / win);
+        var lp = clamp01((fp - i * STAGGER) / win);
         var e = easeScroll(lp);
         var dx = (f.x1 - f.x0) * e;
         var dy = (f.y1 - (f.y0 - y)) * e;

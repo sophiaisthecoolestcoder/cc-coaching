@@ -95,7 +95,9 @@ The layout follows header option A of `design-optionen.html`:
   cover's colour; scrolling, the cover slides under it, its colour turns
   from the cover's into `--bg` and logo, DE/EN and rule fade in (`--hp`), and on wide screens the cover's index entries fly
   one after another into the bar's nav. All of it is tied to the scroll
-  position, so scrolling back up returns everything to the cover. Reduced
+  position, so scrolling back up returns everything to the cover; the
+  entries trail the scroll softly (`TAU` in main.js), and a click on an
+  anchor crosses the cover slowly (`ZONE_MS`) before speeding up. Reduced
   motion: fades only. Without JavaScript the bar sits below the cover and
   sticks. The cover's lower edge is hard at rest and softens into a
   fade into the first band as the page scrolls (`--cover-fade` x `--hp`).
