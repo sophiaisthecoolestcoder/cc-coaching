@@ -179,6 +179,11 @@ HERO_LEAD = ("Der berufliche Aspekt steht oft im Vordergrund, das Private darf d
 # Her heading REF[0] is "Referenzen Grundtonbestimmung"; the page shows
 # only "Referenzen" (her nav label): instruction of 2026-12-15.
 assert REF[0] == "Referenzen Grundtonbestimmung", "Referenz heading changed"
+# First reference: only the full name from REF[1] "Charlotte Dörken, <date>";
+# the first-name line REF[4] and the date are left out: instruction of
+# 2026-12-15.
+assert REF[4] == "Charlotte" and REF[1].startswith("Charlotte Dörken,"), "Charlotte attribution moved"
+REF_CHARLOTTE = REF[1].split(",")[0]
 # The second reference is Referenz.docx[9] and [10], chosen by her.
 assert REF[9].startswith("Ich glaube, am meisten hängen geblieben"), "Pia reference moved"
 assert REF[10].startswith("Unsere Session kam in einer sehr besonderen Phase"), "Pia reference moved"
@@ -454,7 +459,7 @@ def build(lang):
         <blockquote class="quote"{q} data-reveal>
           <p class="quote__text">{esc(REF[2])}</p>
           <p class="quote__text">{esc(REF[3])}</p>
-          <cite class="testimonial__meta"><span>{esc(REF[4])}</span><span>{esc(REF[1])}</span></cite>
+          <cite class="testimonial__meta"><span>{esc(REF_CHARLOTTE)}</span></cite>
         </blockquote>
         <blockquote class="quote"{q} data-reveal>
           <p class="quote__text">{esc(REF[9])}</p>
