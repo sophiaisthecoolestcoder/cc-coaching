@@ -89,15 +89,16 @@ The layout follows header option A of `design-optionen.html`:
   (`--ground-brand`) with two ruled rows (name; brand and DE/EN), the claim in
   Cormorant, the CC mark and the section index as ruled rows. Clicking an
   index entry eases to its section (main.js, ease-in-out, 0.6-1.8 s).
-- **Bar**: the slim header carries the cover's field colour (`--ground-brand`)
-  on every page. On the one-pager it is fixed on top of the cover (the cover
-  keeps its first `--header-h` free): at the top of the page it is an empty
-  strip of the cover; scrolling, the cover slides under it, logo, DE/EN and
-  its rule fade in (`--hp`), and on wide screens the cover's index entries fly
+- **Bar**: the slim header, solid `--bg` with one `--rule` underneath. On the
+  one-pager it is fixed on top of the cover (the cover keeps its first
+  `--header-h` free): at the top of the page it is an empty strip in the
+  cover's colour; scrolling, the cover slides under it, its colour turns
+  from the cover's into `--bg` and logo, DE/EN and rule fade in (`--hp`), and on wide screens the cover's index entries fly
   one after another into the bar's nav. All of it is tied to the scroll
   position, so scrolling back up returns everything to the cover. Reduced
   motion: fades only. Without JavaScript the bar sits below the cover and
-  sticks. The cover's foot melts into the first band (`--cover-fade`).
+  sticks. The cover's lower edge is hard at rest and softens into a
+  fade into the first band as the page scrolls (`--cover-fade` x `--hp`).
 - **Anchors**: `scroll-padding-top` is exactly `--header-h`, so a section
   always starts at the bar's lower edge - no strip of the band before it.
 - **Footer**: its own layout in the cover's colours (field, text, hairlines).

@@ -106,10 +106,11 @@
 
 
 /* ---- Header ----
-   The bar carries the cover's field colour, so on the one-pager it reads
-   as the top strip of the cover that stays behind. Its rule fades in with
-   --hp (header progress, 0 on the cover, 1 once the cover has gone; set
-   by main.js, 1 everywhere else). */
+   The bar's own colour is the page ground (--bg) with a --rule beneath.
+   On the one-pager it starts as a strip of the cover and changes into
+   that: --hp (header progress, 0 on the cover, 1 once the cover has gone;
+   set by main.js, 1 everywhere else) fades the ivory layer and the rule
+   in over the cover's field colour. */
 
 .site-header {
   position: sticky;
@@ -119,20 +120,22 @@
   display: flex;
   align-items: center;
   background: var(--ground-brand);
-  color: var(--on-brand);
 }
 
+/* The header is a stacking context (z-index), so -1 puts this layer
+   between its background and its content. */
+.site-header::before,
 .site-header::after {
   content: '';
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  border-bottom: 1px solid var(--rule-on-brand);
+  inset: 0;
+  z-index: -1;
   opacity: var(--hp, 1);
   pointer-events: none;
 }
 
-.site-header :focus-visible { outline-color: var(--on-brand); }
+.site-header::before { background: var(--bg); }
+.site-header::after { top: auto; border-bottom: 1px solid var(--rule); }
 
 /* One-pager, with JavaScript: the bar is fixed on top of the cover. The
    cover keeps its first header-height free, so at the top of the page the
@@ -169,7 +172,7 @@
 
 .logo {
   border-bottom: 0;
-  color: var(--on-brand);   /* the SVG mark is fill="currentColor" */
+  color: var(--text-strong);   /* the SVG mark is fill="currentColor" */
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -192,7 +195,7 @@
   list-style: none;
   margin: 0;
   padding: 0 0 0 var(--sp-5);
-  border-left: 1px solid var(--rule-on-brand);
+  border-left: var(--border-hair);
 }
 
 .lang-switch li + li { margin-top: 0; }
@@ -216,14 +219,6 @@
 a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--accent-soft); }
 .lang-switch__item.is-current { color: var(--text-strong); }
 
-/* In the bar: the cover's colours. Muted brown and green both fall under
-   4.5:1 on the dune field, so everything is --on-brand and state is shown
-   by the underline. */
-.site-header .lang-switch__item,
-.site-header .lang-switch li + li::before { color: var(--on-brand); }
-.site-header .lang-switch__item.is-current,
-.site-header a.lang-switch__item:hover { color: var(--on-brand); border-bottom-color: var(--on-brand); }
-
 
 /* ---- Navigation ---- */
 
@@ -243,7 +238,7 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   font-size: var(--fs-micro);
   text-transform: uppercase;
   letter-spacing: var(--tr-micro);
-  color: var(--on-brand);   /* the nav lives in the bar, on the brand field */
+  color: var(--text);
   border-bottom: 1px solid transparent;
   padding-block: var(--sp-1);
   transition: color var(--dur-micro) var(--ease),
@@ -252,10 +247,10 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
 
 .nav__link:hover,
 .nav__link.is-active {
-  color: var(--on-brand);
-  border-bottom-color: var(--rule-on-brand);
+  color: var(--accent);
+  border-bottom-color: var(--accent-soft);
 }
-.nav__link.is-active { border-bottom-color: var(--on-brand); }
+.nav__link.is-active { border-bottom-color: var(--spark); }
 
 .nav__toggle {
   display: none;
@@ -263,7 +258,7 @@ a.lang-switch__item:hover { color: var(--accent); border-bottom-color: var(--acc
   border: 0;
   padding: var(--sp-2);
   cursor: pointer;
-  color: var(--on-brand);
+  color: var(--text);
 }
 
 /* Below 60rem a .nav--overlay becomes a full-screen overlay, opened by

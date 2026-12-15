@@ -219,7 +219,8 @@
      The bar is fixed on top of the cover in the cover's own colour
      (components.css). p runs from 0 at the top of the page to 1 when the
      cover has scrolled away under the bar; it is written to --hp, which
-     fades in logo, DE/EN, menu button and the bar's rule.
+     turns the bar from the cover's colour into its own ivory, fades in
+     logo, DE/EN, menu button and rule, and softens the cover's lower edge.
 
      On wide screens each cover index entry also flies into its place in
      the bar's nav, one after another, scaling down to the bar's size, and
@@ -282,6 +283,7 @@
       var y = window.scrollY;
       var p = clamp01(y / span);
       bar.style.setProperty('--hp', p.toFixed(3));
+      cover.style.setProperty('--hp', p.toFixed(3));   /* softens its edge */
       bar.classList.toggle('is-shown', p > 0.02);
       if (!flight) return;
       cover.classList.toggle('is-flying', p > 0);

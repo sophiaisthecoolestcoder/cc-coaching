@@ -11,9 +11,11 @@
 .cover {
   min-height: var(--cover-min-h);
   display: flex;
-  /* No hard edge to the first section: the field melts into its band. */
+  /* A clean edge at rest; as the page scrolls (--hp, set by main.js) the
+     edge softens into a fade into the first band. At 0 both stops sit at
+     100%, which is a hard edge. */
   background: linear-gradient(to bottom,
-              var(--ground-brand) calc(100% - var(--cover-fade)),
+              var(--ground-brand) calc(100% - var(--cover-fade) * var(--hp, 0)),
               var(--bg-alt));
   color: var(--on-brand);
 }
