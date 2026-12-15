@@ -547,3 +547,6 @@ if __name__ == "__main__":
         page = build(lang)
         path.write_text(page, encoding="utf-8")
         print(f"{path.relative_to(ROOT)} written - {len(page.splitlines())} lines")
+    # Cache-busting ?v= stamps on CSS, JS and SVG references (all pages).
+    import stamp_assets
+    stamp_assets.main()

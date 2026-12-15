@@ -23,6 +23,10 @@ PUBLIC=(index.html en impressum.html datenschutz.html robots.txt sitemap.xml
 (cd tools && python3 verify_verbatim.py | tail -1 | grep -q PASS) \
   || { echo "verify_verbatim.py did not PASS - not deploying." >&2; exit 1; }
 
+# Fresh ?v= stamps, so returning visitors never mix new pages with cached
+# old styles and scripts (.htaccess lets browsers keep them a week).
+(cd tools && python3 stamp_assets.py)
+
 DRY="--dry-run"
 [[ "${1:-}" == "--go" ]] && DRY=""
 

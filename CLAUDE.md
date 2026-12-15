@@ -148,7 +148,10 @@ IONOS_USER=… IONOS_HOST=… tools/deploy.sh --go   # upload
 ```
 
 `deploy.sh` uploads only the public files and refuses to run unless
-`verify_verbatim.py` passes. `.htaccess` forces `https://cc-coaching.net/` and sets
+`verify_verbatim.py` passes. It also runs `tools/stamp_assets.py`, which adds a
+content hash (`?v=…`) to every CSS, JS and SVG reference in the pages, so
+browsers never mix new HTML with cached old files (`.htaccess` lets them keep
+CSS/JS a week). `build_index.py` runs it too. `.htaccess` forces `https://cc-coaching.net/` and sets
 a CSP that blocks third-party requests; if the inline `js` script in the page
 heads changes, its hash in `.htaccess` must be recomputed.
 
